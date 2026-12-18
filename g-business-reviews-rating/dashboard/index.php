@@ -733,24 +733,47 @@ class google_business_reviews_rating_dashboard extends google_business_reviews_r
 		{
 			$this->set_data();
 
-			if (!isset($this->data['status']) || (is_numeric($this->data['status']) && $this->data['status'] >= 200 && $this->data['status'] < 300 || is_string($this->data['status']) && preg_match('/^OK$/i', $this->data['status'])))
+			/* Places (New) reports under error, the legacy API at the top level */
+
+			$status = (isset($this->data['error']['status']) && is_string($this->data['error']['status'])) ? $this->data['error']['status'] : ((isset($this->data['status'])) ? $this->data['status'] : NULL);
+			$message = (isset($this->data['error']['message']) && is_string($this->data['error']['message'])) ? $this->data['error']['message'] : ((isset($this->data['error_message']) && is_string($this->data['error_message'])) ? $this->data['error_message'] : NULL);
+
+			if ($status == NULL || (is_numeric($status) && $status >= 200 && $status < 300 || is_string($status) && preg_match('/^OK$/i', $status)))
 			{
 				$html = '';
 			}
-			elseif (is_string($this->data['status']) && preg_match('/^REQUEST[\s_-]?DENIED$/i', $this->data['status']))
+			elseif (is_string($status) && preg_match('/^(?:(?:REQUEST|PERMISSION)[\s_-]?DENIED|UNAUTHENTICATED)$/i', $status))
 			{
 				$html = '<div id="google-business-reviews-rating-settings-message" class="notice notice-error invisible is-dismissible">
-	<p><strong>' . esc_html__('Error:', 'g-business-reviews-rating') . '</strong> '
-				/* translators: %1$s: opening anchor tag, %2$s: closing anchor tag */
-				. sprintf(esc_html__('Your Google API Key is not valid for this request and permission is denied. Please check your Google %1$sAPI Key%2$s.', 'g-business-reviews-rating'), '<a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank">', '</a>') . '</p>
+	<p><strong>' . esc_html__('Error:', 'g-business-reviews-rating') . '</strong> ';
+
+				if ($message != NULL && preg_match('/legacy\s+API/i', $message))
+				{
+					/* translators: %1$s: opening anchor tag, %2$s: closing anchor tag */
+					$html .= sprintf(esc_html__('Your Google project no longer allows the legacy API. Please use the %1$sAPI Version Switch%2$s below to move to Places API (New).', 'g-business-reviews-rating'), '<a href="#advanced-api-version">', '</a>') . '</p>
 </div>
 ';
+				}
+				elseif ($this->valid('billing'))
+				{
+					/* translators: %1$s: opening anchor tag, %2$s: closing anchor tag */
+					$html .= sprintf(esc_html__('Google requires billing on your project before your reviews are returned. Please %1$senable billing%2$s for your Google Cloud project.', 'g-business-reviews-rating'), '<a href="https://console.cloud.google.com/projectselector/billing/enable" target="_blank">', '</a>') . '</p>
+</div>
+';
+				}
+				else
+				{
+					/* translators: %1$s: opening anchor tag, %2$s: closing anchor tag */
+					$html .= sprintf(esc_html__('Your Google API Key is not valid for this request and permission is denied. Please check your Google %1$sAPI Key%2$s.', 'g-business-reviews-rating'), '<a href="https://developers.google.com/maps/documentation/javascript/get-api-key" target="_blank">', '</a>') . '</p>
+</div>
+';
+				}
 			}
-			elseif (is_string($this->data['status']) && preg_match('/^INVALID[\s_-]?REQUEST$/i', $this->data['status']))
+			elseif (is_string($status) && preg_match('/^INVALID[\s_-]?(?:REQUEST|ARGUMENT)$/i', $status))
 			{
 				$html = '<div id="google-business-reviews-rating-settings-message" class="notice notice-error invisible is-dismissible">
 	<p>';
-				if (isset($this->data['error_message']) && is_string($this->data['error_message']) && preg_match('/[Uu]nsupported\s+field\s+name|formattedAddress/', $this->data['error_message']))
+				if ($message != NULL && preg_match('/[Uu]nsupported\s+field\s+name|formattedAddress/', $message))
 				{
 					$html .= '<strong>' . esc_html__('Error:', 'g-business-reviews-rating') . '</strong> ';
 					/* translators: %1$s: opening anchor for Places API link, %2$s: closing anchor, %3$s: opening anchor for API credentials link, %4$s: closing anchor */
@@ -766,7 +789,7 @@ class google_business_reviews_rating_dashboard extends google_business_reviews_r
 				$html .= '</div>
 ';
 			}
-			elseif (is_string($this->data['status']) && preg_match('/^NOT[\s_-]?FOUND$/i', $this->data['status']))
+			elseif (is_string($status) && preg_match('/^NOT[\s_-]?FOUND$/i', $status))
 			{
 				$html = '<div id="google-business-reviews-rating-settings-message" class="notice notice-error invisible is-dismissible">
 	<p><strong>' . esc_html__('Error:', 'g-business-reviews-rating') . '</strong> ';
@@ -778,12 +801,51 @@ class google_business_reviews_rating_dashboard extends google_business_reviews_r
 			else
 			{
 				$html = '<div id="google-business-reviews-rating-settings-message" class="notice notice-error invisible is-dismissible">
-	<p>' . ((isset($this->data['error_message'])) ? preg_replace('/\s+rel="nofollow"/i', ' target="_blank"', '<strong>' . __('Error:', 'g-business-reviews-rating') . '</strong> ' . $this->data['error_message']) : '<strong>' . esc_html__('Error:', 'g-business-reviews-rating') . '</strong> ' . esc_html__('Unknown — Please check Retrieved data to find out more information.', 'g-business-reviews-rating')) . '</p>
+	<p>' . (($message != NULL) ? preg_replace('/\s+rel="nofollow"/i', ' target="_blank"', '<strong>' . __('Error:', 'g-business-reviews-rating') . '</strong> ' . $message) : '<strong>' . esc_html__('Error:', 'g-business-reviews-rating') . '</strong> ' . esc_html__('Unknown — Please check Retrieved data to find out more information.', 'g-business-reviews-rating')) . '</p>
 </div>
 ';
 			}
+
+			/* The plugin changed API version on their behalf, so say so once */
+
+			$notifications = $this->get_array_option('notifications');
+
+			if ($html == '' && isset($notifications['api_switch']))
+			{
+				unset($notifications['api_switch']);
+				$this->update_option('notifications', $notifications, 'no');
+				$html = '<div id="google-business-reviews-rating-settings-message" class="notice notice-info invisible is-dismissible">
+	<p><strong>' . esc_html__('Note:', 'g-business-reviews-rating') . '</strong> '
+				. esc_html__('Your Google project no longer allows the legacy API, so this plugin has moved to Places API (New) for you.', 'g-business-reviews-rating') . '</p>
+</div>
+';
+			}
+
+			/* Google omits reviews with no error when the project is not billed */
+
+			if ($html == '' && $this->get_data('rating_count') > 0 && (($this->api_version != NULL && intval($this->api_version) >= 1) ? empty($this->data['reviews']) : empty($this->data['result']['reviews'])))
+			{
+				$notifications = $this->get_array_option('notifications');
+
+				if (!isset($notifications['reviews_absent']) || !is_array($notifications['reviews_absent']))
+				{
+					$notifications['reviews_absent'] = [];
+				}
+
+				if (!array_key_exists(strval($this->place_id), $notifications['reviews_absent']))
+				{
+					$notifications['reviews_absent'][strval($this->place_id)] = time();
+					$this->update_option('notifications', $notifications, 'no');
+					$html = '<div id="google-business-reviews-rating-settings-message" class="notice notice-info invisible is-dismissible">
+	<p><strong>' . esc_html__('Note:', 'g-business-reviews-rating') . '</strong> ';
+					/* translators: %1$s: opening anchor tag, %2$s: closing anchor tag */
+					$html .= sprintf(esc_html__('Google returned this place but no reviews at all. Where the location does have reviews, please %1$senable billing%2$s for your Google Cloud project, as Google only returns reviews to a billed project.', 'g-business-reviews-rating'), '<a href="https://console.cloud.google.com/projectselector/billing/enable" target="_blank">', '</a>') . '</p>
+</div>
+';
+				}
+			}
 		}
-		
+
 		if ($html == '')
 		{
 			return;

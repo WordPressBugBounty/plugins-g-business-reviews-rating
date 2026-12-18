@@ -2,6 +2,8 @@
 
 :root {
 	--gmbrr-star-color: #F7B603;
+	--gmbrr-text: #111;
+	--gmbrr-text-muted: #555;
 	--gmbrr-accent: var(--wp-admin-theme-color, #3858e9);
 	--gmbrr-accent-dark: color-mix(in lab, var(--gmbrr-accent) 82%, #000);
 	--gmbrr-accent-light: color-mix(in lab, var(--gmbrr-accent) 72%, #FFF);
@@ -1211,7 +1213,7 @@
 }
 .gmbrr.settings #reviews .review-filter-ratings,
 .gmbrr.settings #reviews .review-filter-ratings li {
-	gap: 0.4rem;
+	gap: 0.05rem 0.4rem;
 	margin: 0;
 	align-items: center;
 }
@@ -2583,7 +2585,7 @@
 		flex: 2 0 100%;
 	}
 	.gmbrr.settings #google-business-reviews-rating-general > #reviews-rating-settings {
-		flex: 1 0 60%;
+		flex: 1 0 680px;
 		max-inline-size: 950px;
 	}
 	.gmbrr.settings #google-business-reviews-rating-general > #reviews-rating-preview,
@@ -2591,7 +2593,7 @@
 		display: block;
 	}
 	.gmbrr.settings #google-business-reviews-rating-general > #reviews-rating-preview {
-		flex: 1 0 15%;
+		flex: 2 0 220px;
 		max-block-size: 50em;
 		overflow: auto;
 		margin: 0;
@@ -2625,10 +2627,10 @@
 		inline-size: auto;
 	}
 	.gmbrr.settings #google-business-reviews-rating-general > #reviews-rating-settings {
-		flex: 0 1 1000px;
+		flex: 1 0 840px;
 	}
 	.gmbrr.settings #google-business-reviews-rating-general > #reviews-rating-preview {
-		flex: 10 0 20%;
+		flex: 6 0 400px;
 	}
 	.gmbrr.settings .reviews-table .place-id .place-details {
 		margin: inherit -10.5em;

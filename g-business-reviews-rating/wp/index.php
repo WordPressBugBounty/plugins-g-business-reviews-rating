@@ -389,7 +389,7 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 		$relative_date = (is_string($date) && preg_match('/^(?:relative)$/i', $date));
 		$link = (is_bool($link) && $link || is_string($link) && preg_match('/^(?:t(?:rue)?|y(?:es)?|1|on|show)$/i', $link)) ? TRUE : ((is_string($link) && !preg_match('/^(?:f(?:alse)?|no?(?:ne)?|0|off|hide)$/i', $link)) ? wp_strip_all_tags($link, TRUE) : FALSE);
 		$link_class = (is_string($link_class)) ? preg_replace('/[^\w _-]/', '-', trim(mb_strtolower($link_class))) : NULL;
-		$link_disable = (is_bool($link_disable) && $link_disable || is_string($link_disable) && preg_match('/^(?:t(?:rue)?|y(?:es)?|1|on|show)$/i', $link_disable)) ? TRUE : ((is_string($link_disable) && !preg_match('/^(?:f(?:alse)?|no?(?:ne)?|0|off|hide)$/i', $link_disable)) ? preg_split('/,\s*/', preg_replace('/[^\w ,_-]/', '-', trim(mb_strtolower($link_disable))), 3, PREG_SPLIT_NO_EMPTY) : FALSE);
+		$link_disable = (is_bool($link_disable) && $link_disable || is_string($link_disable) && preg_match('/^(?:t(?:rue)?|y(?:es)?|1|on|show)$/i', $link_disable)) ? TRUE : ((is_string($link_disable) && !preg_match('/^(?:f(?:alse)?|no?(?:ne)?|0|off|hide)$/i', $link_disable)) ? preg_split('/,\s*/', preg_replace('/[^\w ,_-]/', '-', trim(mb_strtolower($link_disable))), 4, PREG_SPLIT_NO_EMPTY) : FALSE);
 		$reviews_link = (is_bool($reviews_link) && $reviews_link || is_string($reviews_link) && preg_match('/^(?:t(?:rue)?|y(?:es)?|1|on|show)$/i', $reviews_link)) ? TRUE : ((is_string($reviews_link) && !preg_match('/^(?:f(?:alse)?|no?(?:ne)?|0|off|hide)$/i', $reviews_link)) ? wp_strip_all_tags($reviews_link, TRUE) : FALSE);
 		$write_review_link = (is_bool($write_review_link) && $write_review_link || is_string($write_review_link) && preg_match('/^(?:t(?:rue)?|y(?:es)?|1|on|show)$/i', $write_review_link)) ? TRUE : ((is_string($write_review_link) && !preg_match('/^(?:f(?:alse)?|no?|0|off|hide)$/i', $write_review_link)) ? wp_strip_all_tags($write_review_link, TRUE) : FALSE);
 		$reviews_url = (is_string($reviews_url) && preg_match('#^((https?:)?//[^/]{4,150}/?.*|/.*)$#i', $reviews_url)) ? wp_strip_all_tags($reviews_url, TRUE) : (($this->demo) ? 'https://search.google.com/local/reviews?placeid=ChIJq6pqZz2uEmsRaQAMbAl0RW0' : 'https://search.google.com/local/reviews?placeid=' . esc_attr((is_string($place_id)) ? wp_strip_all_tags($place_id, TRUE) : $this->get_option('place_id')));			
@@ -466,7 +466,7 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 
 			$html = $this->get_data('rating_count', $place_id);
 			break;
-		case NULL;
+		case NULL:
 		case 'reviews':
 		case 'google_reviews':
 			if (!is_array($this->data) || is_array($this->data) && empty($this->data))
@@ -620,6 +620,7 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 			$html = '<div id="' . esc_attr(($id_name != NULL) ? $id_name : 'google-business-reviews-rating' . (($this->instance_count > 1) ? '-' . $this->instance_count : '')) . '" ' 
 			. 'class="' . esc_attr($class) . '"'
 			. ((is_string($link) && (is_bool($link_disable) && !$link_disable || !is_bool($link_disable))) ? ' data-href="' . esc_attr($link) . '"' : '')
+			. ((is_array($link_disable) && in_array('controls', $link_disable)) ? ' data-controls="button"' : '')
 			. (($stylesheet && is_string($stars) && $stars != 'html' && $stars != 'css') ? ' data-stars="' . esc_attr($stars) . '"' : '')
 			. (($stylesheet && is_string($stars_gray) && $stars_gray != 'html' && $stars_gray != 'css') ? ' data-stars-gray="' . esc_attr($stars_gray) . '"' : '')
 			. ((is_string($animate) && $animate == 'immediate') ? ' data-animate="' . esc_attr($animate) . '"' : '')
@@ -749,9 +750,7 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 				elseif (empty($this->reviews_filtered))
 				{
 					/* translators: %s: the language the reviews are filtered by */
-					$no_reviews = (($language != NULL) ? sprintf(esc_html__('No reviews found in %s.', 'g-business-reviews-rating'), esc_html($language)) : esc_html__('No reviews found, offset too high or another restriction.', 'g-business-reviews-rating'));
-
-					$html .= '	<' . $html_tags[9] . ' class="listing no-reviews">' . $no_reviews . '</' . $html_tags[9] . '>
+					$html .= '	<' . $html_tags[9] . ' class="listing no-reviews">' . (($language != NULL) ? sprintf(esc_html__('No reviews found in %s.', 'g-business-reviews-rating'), esc_html($language)) : esc_html__('No reviews found, offset too high or another restriction.', 'g-business-reviews-rating')) . '</' . $html_tags[9] . '>
 ';
 				}
 				elseif (!is_numeric($limit) || is_numeric($limit) && $limit > 0)
@@ -1176,12 +1175,30 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 				return $html;
 			}
 			
-			$html .= '			<span class="author-avatar' . (((is_bool($avatar) || is_string($avatar) && $avatar != 'local') && isset($data['avatar']) && $data['avatar'] != NULL && $avatar_directory != NULL) ? ' local' : '') . '">' . ((isset($data['author_url']) && $data['author_url'] != NULL && (is_bool($link_disable) && !$link_disable || is_array($link_disable) && !in_array('author', $link_disable))) ? '<a href="' . esc_attr($data['author_url']) . '" target="_blank"' . (($rel != NULL) ? ' rel="' . esc_attr($rel) . '"' : '') . '>' : '') . (($data['profile_photo_url'] != NULL) ? '<img src="' . esc_attr((is_string($avatar) && $avatar != 'local') ? $avatar : ((isset($data['avatar']) && $data['avatar'] != NULL && $avatar_directory != NULL) ? $avatar_directory . '/' . $data['avatar'] : $data['profile_photo_url'])) . '" alt="'
-				. ((is_string($author_name) && $author_name != NULL)
-				/* translators: %s refers to the name of the author with a possessive */
-				? sprintf(esc_attr__('%s’s Avatar', 'g-business-reviews-rating'), $author_name)
-				: esc_attr__('Avatar', 'g-business-reviews-rating'))
-				. '"' . ((isset($loading) && $loading != NULL) ? ' loading="' . esc_attr($loading) . '"' : '') . '>' : '—') . ((isset($data['author_url']) && $data['author_url'] != NULL && (is_bool($link_disable) && !$link_disable || is_array($link_disable) && !in_array('author', $link_disable))) ? '</a>' : '') . '</span>
+			$html .= '			<span class="author-avatar' . (((is_bool($avatar) || is_string($avatar) && $avatar != 'local') && isset($data['avatar']) && $data['avatar'] != NULL && $avatar_directory != NULL) ? ' local' : '') . '">' . ((isset($data['author_url']) && $data['author_url'] != NULL && (is_bool($link_disable) && !$link_disable || is_array($link_disable) && !in_array('author', $link_disable))) ? '<a href="' . esc_attr($data['author_url']) . '" target="_blank"' . (($rel != NULL) ? ' rel="' . esc_attr($rel) . '"' : '') . '>' : '');
+
+			if ($data['profile_photo_url'] == NULL)
+			{
+				$html .= '—';
+			}
+			else
+			{
+				$html .= '<img src="' . esc_attr((is_string($avatar) && $avatar != 'local') ? $avatar : ((isset($data['avatar']) && $data['avatar'] != NULL && $avatar_directory != NULL) ? $avatar_directory . '/' . $data['avatar'] : $data['profile_photo_url'])) . '" alt="';
+
+				if (is_string($author_name) && $author_name != NULL)
+				{
+					/* translators: %s refers to the name of the author with a possessive */
+					$html .= sprintf(esc_attr__('%s’s Avatar', 'g-business-reviews-rating'), $author_name);
+				}
+				else
+				{
+					$html .= esc_attr__('Avatar', 'g-business-reviews-rating');
+				}
+
+				$html .= '"' . ((isset($loading) && $loading != NULL) ? ' loading="' . esc_attr($loading) . '"' : '') . '>';
+			}
+
+			$html .= ((isset($data['author_url']) && $data['author_url'] != NULL && (is_bool($link_disable) && !$link_disable || is_array($link_disable) && !in_array('author', $link_disable))) ? '</a>' : '') . '</span>
 ';
 			return $html;
 		case 'name':
@@ -1259,14 +1276,16 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 				return $html;
 			}
 
-			if (is_string($date) && $date != 'relative' && is_numeric($data['time']))
+			/* a bare year would pass is_numeric */
+
+			if (is_string($date) && $date != 'relative' && is_numeric($data['time']) && $data['time'] > 946684800)
 			{
 				$html .= '				<span class="date">' . esc_html((function_exists('wp_date')) ? wp_date($date, $data['time']) : date($date, $data['time'])) . '</span>
 ';
 				return $html;
 			}
 
-			if (is_numeric($data['time']))
+			if (is_numeric($data['time']) && $data['time'] > 946684800)
 			{
 				$html .= '				<span class="relative-time-description">' . esc_html($this->get_relative_time_description($data['time'])) . '</span>
 ';
@@ -1286,9 +1305,13 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 				
 			for ($j = 0; $j < $index / $view; $j++)
 			{
+				$html .= '		<' . $html_tags[6] . ' class="bullet' . (($j == 0) ? ' current' : '') . '">'
+					. ((is_array($link_disable) && in_array('controls', $link_disable)) ? '<button type="button"' : '<a href="#' . esc_attr((($id_name != NULL) ? $id_name : 'google-business-reviews-rating' . (($this->instance_count > 1) ? '-' . $this->instance_count : ''))) . '"')
+					. ' data-slide="' . esc_attr($j + 1) . '"' . (($j == 0) ? ' aria-current="true"' : '');
 				/* translators: %u: slide number, starting at 1 */
-				$slide_label = esc_attr(sprintf(__('Go to slide %u', 'g-business-reviews-rating'), $j + 1));
-				$html .= '		<' . $html_tags[6] . ' class="bullet' . (($j == 0) ? ' current' : '') . '"><a href="#' . esc_attr((($id_name != NULL) ? $id_name : 'google-business-reviews-rating' . (($this->instance_count > 1) ? '-' . $this->instance_count : ''))) . '" data-slide="' . esc_attr($j + 1) . '"' . (($j == 0) ? ' aria-current="true"' : '') . ' aria-label="' . $slide_label . '">' . ((is_string($bullet) && $bullet != NULL) ? $bullet : '●') . '</a></' . $html_tags[6] . '>';
+				$html .= ' aria-label="' . esc_attr(sprintf(__('Go to slide %u', 'g-business-reviews-rating'), $j + 1)) . '">'
+					. ((is_string($bullet) && $bullet != NULL) ? $bullet : '●')
+					. ((is_array($link_disable) && in_array('controls', $link_disable)) ? '</button>' : '</a>') . '</' . $html_tags[6] . '>';
 			}
 			
 			$html .= '	</' . $html_tags[5] . '>';
@@ -1359,7 +1382,7 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 			}
 		}
 
-		if (isset($date) && is_bool($date) && !$date || is_string($date) && !is_numeric($data['time']) && in_array('date', $review_item_order))
+		if (isset($date) && is_bool($date) && !$date || is_string($date) && (!is_numeric($data['time']) || $data['time'] <= 946684800) && in_array('date', $review_item_order))
 		{
 			$check_key = array_search('date', $review_item_order);
 
@@ -1385,7 +1408,7 @@ class google_business_reviews_rating_frontend extends google_business_reviews_ra
 			. (($language_class && isset($data['language']) && is_string($data['language']) && $data['language'] != NULL) ? ' ' . esc_attr('language-' . preg_replace('/[^0-9a-z-]+/', '-', mb_strtolower($data['language']))) : '')
 			. ((is_numeric($view)) ? ' ' . (($index < $view) ? 'visible' : 'hidden') : '')
 			. ((is_bool($avatar) && !$avatar) ? ' no-avatar' : '')
-			. ((!is_bool($date) || is_bool($date) && !$date) && (!is_string($date) || is_string($date) && !is_numeric($data['time'])) ? ' no-date' : '')
+			. ((!is_bool($date) || is_bool($date) && !$date) && (!is_string($date) || is_string($date) && (!is_numeric($data['time']) || $data['time'] <= 946684800)) ? ' no-date' : '')
 			. (($review_item_text_first) ? ' text-first' : '')
 			. (($review_item_inline) ? ' inline' : '')
 			. (($review_item_author_switch) ? ' author-switch' : '')

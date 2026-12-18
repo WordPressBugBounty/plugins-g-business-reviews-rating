@@ -2,44 +2,44 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Reviews and Rating - Google Reviews 6.1\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/g-business-reviews-rating\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-09-01T14:35:26+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-17T12:28:12+00:00\n"
+"Project-Id-Version: Reviews and Rating - Google Reviews 6.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/g-business-reviews-rating\n"
 "X-Domain: g-business-reviews-rating\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: g-business-reviews-rating.php
+#: g-business-reviews-rating.php:4
 #: dashboard/index.php:197
-#: dashboard/index.php:2519
-#: dashboard/templates/settings.php:10
+#: dashboard/index.php:2581
+#: dashboard/templates/settings.php:14
 #: wp/widget.php:40
 msgid "Reviews and Rating - Google Reviews"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: g-business-reviews-rating.php
+#: g-business-reviews-rating.php:5
 msgid "https://wordpress.org/plugins/g-business-reviews-rating/"
 msgstr ""
 
 #. Description of the plugin
-#: g-business-reviews-rating.php
+#: g-business-reviews-rating.php:6
 msgid "Shortcode and widget for Google reviews, current rating and direct links to allow customers to leave their own rating and review – data sourced from Google My Business"
 msgstr ""
 
 #. Author of the plugin
-#: g-business-reviews-rating.php
+#: g-business-reviews-rating.php:10
 msgid "Noah Hearle, Design Extreme"
 msgstr ""
 
 #. Author URI of the plugin
-#: g-business-reviews-rating.php
+#: g-business-reviews-rating.php:11
 msgid "https://designextreme.com/wordpress/"
 msgstr ""
 
@@ -1259,86 +1259,113 @@ msgstr ""
 msgid "Very Expensive $$$$"
 msgstr ""
 
-#: dashboard/index.php:743
-#: dashboard/index.php:755
-#: dashboard/index.php:761
-#: dashboard/index.php:772
-#: dashboard/index.php:781
+#: dashboard/index.php:748
+#: dashboard/index.php:778
+#: dashboard/index.php:784
+#: dashboard/index.php:795
+#: dashboard/index.php:804
 msgid "Error:"
 msgstr ""
 
 #. translators: %1$s: opening anchor tag, %2$s: closing anchor tag
-#: dashboard/index.php:745
+#: dashboard/index.php:753
+#, php-format
+msgid "Your Google project no longer allows the legacy API. Please use the %1$sAPI Version Switch%2$s below to move to Places API (New)."
+msgstr ""
+
+#. translators: %1$s: opening anchor tag, %2$s: closing anchor tag
+#: dashboard/index.php:760
+#, php-format
+msgid "Google requires billing on your project before your reviews are returned. Please %1$senable billing%2$s for your Google Cloud project."
+msgstr ""
+
+#. translators: %1$s: opening anchor tag, %2$s: closing anchor tag
+#: dashboard/index.php:767
 #, php-format
 msgid "Your Google API Key is not valid for this request and permission is denied. Please check your Google %1$sAPI Key%2$s."
 msgstr ""
 
 #. translators: %1$s: opening anchor for Places API link, %2$s: closing anchor, %3$s: opening anchor for API credentials link, %4$s: closing anchor
-#: dashboard/index.php:757
+#: dashboard/index.php:780
 #, php-format
 msgid "Please ensure %1$sPlaces API (New)%2$s is enabled and set as an API Restriction. Please check your %3$sAPI Key Credentials%4$s."
 msgstr ""
 
 #. translators: %1$s: opening anchor tag, %2$s: closing anchor tag
-#: dashboard/index.php:763
+#: dashboard/index.php:786
 #, php-format
 msgid "Google has returned an invalid request error. Please check your %1$sPlace ID%2$s."
 msgstr ""
 
 #. translators: %1$s: opening anchor tag, %2$s: closing anchor tag
-#: dashboard/index.php:774
+#: dashboard/index.php:797
 #, php-format
 msgid "Google has not found data for the current Place ID. Please ensure you search for a specific business location; not a region or coordinates using the %1$sPlace ID Finder%2$s."
 msgstr ""
 
-#: dashboard/index.php:781
+#: dashboard/index.php:804
 msgid "Unknown — Please check Retrieved data to find out more information."
 msgstr ""
 
-#: dashboard/index.php:870
-#: dashboard/index.php:898
-#: dashboard/index.php:914
-#: dashboard/index.php:963
-#: dashboard/index.php:1036
-#: dashboard/index.php:1071
-#: dashboard/index.php:1092
-#: dashboard/index.php:1393
-#: dashboard/index.php:1432
-#: dashboard/index.php:1474
+#: dashboard/index.php:818
+#: dashboard/index.php:840
+msgid "Note:"
+msgstr ""
+
+#: dashboard/index.php:819
+msgid "Your Google project no longer allows the legacy API, so this plugin has moved to Places API (New) for you."
+msgstr ""
+
+#. translators: %1$s: opening anchor tag, %2$s: closing anchor tag
+#: dashboard/index.php:842
+#, php-format
+msgid "Google returned this place but no reviews at all. Where the location does have reviews, please %1$senable billing%2$s for your Google Cloud project, as Google only returns reviews to a billed project."
+msgstr ""
+
+#: dashboard/index.php:932
+#: dashboard/index.php:960
+#: dashboard/index.php:976
+#: dashboard/index.php:1025
+#: dashboard/index.php:1098
+#: dashboard/index.php:1133
+#: dashboard/index.php:1154
+#: dashboard/index.php:1455
 #: dashboard/index.php:1494
-#: dashboard/index.php:1542
-#: dashboard/index.php:1562
-#: dashboard/index.php:1606
+#: dashboard/index.php:1536
+#: dashboard/index.php:1556
+#: dashboard/index.php:1604
 #: dashboard/index.php:1624
-#: dashboard/index.php:1663
-#: dashboard/index.php:1702
-#: dashboard/index.php:1810
-#: dashboard/index.php:1914
-#: dashboard/index.php:1966
-#: dashboard/index.php:1992
-#: dashboard/index.php:2017
-#: dashboard/index.php:2073
-#: dashboard/index.php:2112
-#: dashboard/index.php:2220
-#: dashboard/index.php:2286
+#: dashboard/index.php:1668
+#: dashboard/index.php:1686
+#: dashboard/index.php:1725
+#: dashboard/index.php:1764
+#: dashboard/index.php:1872
+#: dashboard/index.php:1976
+#: dashboard/index.php:2028
+#: dashboard/index.php:2054
+#: dashboard/index.php:2079
+#: dashboard/index.php:2135
+#: dashboard/index.php:2174
+#: dashboard/index.php:2282
+#: dashboard/index.php:2348
 msgid "Your session has expired, please refresh this page."
 msgstr ""
 
-#: dashboard/index.php:1053
+#: dashboard/index.php:1115
 msgid "Successfully set Google Places credentials."
 msgstr ""
 
-#: dashboard/index.php:1103
+#: dashboard/index.php:1165
 msgid "No reviews imported."
 msgstr ""
 
-#: dashboard/index.php:1241
+#: dashboard/index.php:1303
 msgid "No reviews imported"
 msgstr ""
 
 #. translators: %u: number of reviews and should remain untouched; mid-sentence phrase
-#: dashboard/index.php:1248
-#: dashboard/index.php:1360
+#: dashboard/index.php:1310
+#: dashboard/index.php:1422
 #, php-format
 msgid "%u review did not have a valid author URL"
 msgid_plural "%u reviews did not have valid author URLs"
@@ -1346,8 +1373,8 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %u: number of reviews and should remain untouched; mid-sentence phrase
-#: dashboard/index.php:1254
-#: dashboard/index.php:1366
+#: dashboard/index.php:1316
+#: dashboard/index.php:1428
 #, php-format
 msgid "%u review was missing a date"
 msgid_plural "%u reviews were missing dates"
@@ -1355,160 +1382,160 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: separator character and spacing between multiple message elements; spacing is important
-#: dashboard/index.php:1262
-#: dashboard/index.php:1383
+#: dashboard/index.php:1324
+#: dashboard/index.php:1445
 msgid "; "
 msgstr ""
 
 #. translators: %u: number of reviews and should remain untouched
-#: dashboard/index.php:1291
+#: dashboard/index.php:1353
 #, php-format
 msgid "Review import failed. Please select a smaller number of reviews, less than %u."
 msgstr ""
 
-#: dashboard/index.php:1300
+#: dashboard/index.php:1362
 msgid "Review import failed."
 msgstr ""
 
 #. translators: %u: number of reviews and should remain untouched
-#: dashboard/index.php:1332
+#: dashboard/index.php:1394
 #, php-format
 msgid "Review import failed due the handling of serialized data by WordPress. Please select a smaller number of reviews, less than %u."
 msgstr ""
 
-#: dashboard/index.php:1342
+#: dashboard/index.php:1404
 msgid "Review import failed due the handling of serialized data by WordPress."
 msgstr ""
 
 #. translators: %u: number of reviews and should remain untouched
-#: dashboard/index.php:1353
+#: dashboard/index.php:1415
 #, php-format
 msgid "Successfully imported %u review."
 msgid_plural "Successfully imported %u reviews."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dashboard/index.php:1721
+#: dashboard/index.php:1783
 msgid "Successfully saved style and script preference."
 msgstr ""
 
 #. translators: %s: file directory and should remain untouched
-#: dashboard/index.php:1736
+#: dashboard/index.php:1798
 #, php-format
 msgid "Cannot create a new file in plugin directory: %s"
 msgstr ""
 
 #. translators: %s: file name and should remain untouched
-#: dashboard/index.php:1753
+#: dashboard/index.php:1815
 #, php-format
 msgid "Cannot create a new file: %s"
 msgstr ""
 
 #. translators: %s: file name and should remain untouched
-#: dashboard/index.php:1764
+#: dashboard/index.php:1826
 #, php-format
 msgid "File at: %s is not writable."
 msgstr ""
 
 #. translators: %s: file name and should remain untouched
-#: dashboard/index.php:1779
+#: dashboard/index.php:1841
 #, php-format
 msgid "Cannot write new data to file at: %s"
 msgstr ""
 
-#: dashboard/index.php:1797
+#: dashboard/index.php:1859
 msgid "Successfully updated styles and scripts."
 msgstr ""
 
-#: dashboard/index.php:1840
+#: dashboard/index.php:1902
 msgid "Unable to reset data."
 msgstr ""
 
-#: dashboard/index.php:1851
+#: dashboard/index.php:1913
 msgid "Unable to save data, consider enabling additional sanitization of retrieved data."
 msgstr ""
 
-#: dashboard/index.php:1858
+#: dashboard/index.php:1920
 msgid "Unable to save data."
 msgstr ""
 
-#: dashboard/index.php:1867
+#: dashboard/index.php:1929
 msgid "Unable to set new API version."
 msgstr ""
 
-#: dashboard/index.php:1874
+#: dashboard/index.php:1936
 msgid "Unable to clear cache."
 msgstr ""
 
-#: dashboard/index.php:1887
+#: dashboard/index.php:1949
 msgid "API version updated."
 msgstr ""
 
-#: dashboard/index.php:1895
+#: dashboard/index.php:1957
 msgid "Cache cleared."
 msgstr ""
 
-#: dashboard/index.php:1905
-#: dashboard/index.php:2277
+#: dashboard/index.php:1967
+#: dashboard/index.php:2339
 msgid "You do not have sufficient permission to perform this action."
 msgstr ""
 
-#: dashboard/index.php:1984
+#: dashboard/index.php:2046
 msgid "Permission for editors is enabled."
 msgstr ""
 
-#: dashboard/index.php:1984
+#: dashboard/index.php:2046
 msgid "Permission for editors is disabled."
 msgstr ""
 
-#: dashboard/index.php:2001
+#: dashboard/index.php:2063
 msgid "Notifications successfully reset."
 msgstr ""
 
-#: dashboard/index.php:2057
+#: dashboard/index.php:2119
 msgid "Places successfully cleared."
 msgstr ""
 
-#: dashboard/index.php:2084
+#: dashboard/index.php:2146
 msgid "There are no reviews to arrange."
 msgstr ""
 
 #. translators: %u: number of reviews rearranged
-#: dashboard/index.php:2096
+#: dashboard/index.php:2158
 #, php-format
 msgid "Rearranged %u reviews by relevance."
 msgstr ""
 
-#: dashboard/index.php:2122
+#: dashboard/index.php:2184
 msgid "No review order was supplied."
 msgstr ""
 
-#: dashboard/index.php:2198
+#: dashboard/index.php:2260
 msgid "The stored order already matches Google’s."
 msgstr ""
 
 #. translators: %u: number of reviews and should remain untouched
-#: dashboard/index.php:2212
+#: dashboard/index.php:2274
 #, php-format
 msgid "Repositioned %u review to match Google’s order."
 msgid_plural "Repositioned %u reviews to match Google’s order."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dashboard/index.php:2262
+#: dashboard/index.php:2324
 msgid "Places cleared and review archive successfully reset."
 msgstr ""
 
-#: dashboard/index.php:2269
+#: dashboard/index.php:2331
 msgid "Review archive successfully reset."
 msgstr ""
 
-#: dashboard/index.php:2298
+#: dashboard/index.php:2360
 msgid "Plugin successfully reset."
 msgstr ""
 
-#: dashboard/index.php:2320
-#: index.php:3633
+#: dashboard/index.php:2382
+#: index.php:3697
 #: wp/templates/widget.php:145
 #: wp/widget.php:932
 #: wp/widget.php:938
@@ -1517,63 +1544,60 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: dashboard/index.php:2336
+#: dashboard/index.php:2398
 msgid "Like our plugin? Please leave a review!"
 msgstr ""
 
-#: dashboard/index.php:2337
-#: dashboard/templates/settings.php:1762
-#: dashboard/templates/settings.php:1804
+#: dashboard/index.php:2399
+#: dashboard/templates/settings.php:1766
+#: dashboard/templates/settings.php:1808
 msgid "Support"
 msgstr ""
 
-#: dashboard/index.php:2572
-#: dashboard/index.php:2579
+#: dashboard/index.php:2634
+#: dashboard/index.php:2641
 msgid "Remind me later"
 msgstr ""
 
-#: dashboard/index.php:2578
+#: dashboard/index.php:2640
 msgid "Leave a review"
 msgstr ""
 
-#: dashboard/index.php:2580
+#: dashboard/index.php:2642
 msgid "Dismiss for a year"
 msgstr ""
 
-#: dashboard/index.php:2581
+#: dashboard/index.php:2643
 msgid "I’ve already left a review"
 msgstr ""
 
 #. translators: 1: The initial version of this plugin, 2: refers to review URL at wordpress.org, 3: string to handle notification data
-#: dashboard/index.php:2638
+#: dashboard/index.php:2700
 #, php-format
 msgid "You have used this plugin for quite a while, since version %1$s. We’d love to hear what you think about its design, features, support… So, please consider <a href=\"%2$s\" target=\"_blank\" %3$s>leaving a review</a>!"
 msgstr ""
 
-#. translators: 1: The initial version of this plugin, 2: refers to review URL at wordpress.org, 3: string to handle notification data
-#: dashboard/index.php:2638
+#: dashboard/index.php:2700
 msgid "You’ve experienced using this plugin"
 msgstr ""
 
 #. translators: 1: The plugin installation date, 2: refers to review URL at wordpress.org, 3: string to handle notification data
-#: dashboard/index.php:2717
+#: dashboard/index.php:2779
 #, php-format
 msgid "You have used this plugin for quite a while, since %1$s. We’d love to hear what you think about its design, features, support… So, please consider <a href=\"%2$s\" target=\"_blank\" %3$s>leaving a review</a>!"
 msgstr ""
 
-#. translators: 1: The plugin installation date, 2: refers to review URL at wordpress.org, 3: string to handle notification data
-#: dashboard/index.php:2717
+#: dashboard/index.php:2779
 msgid "You’ve experienced this plugin"
 msgstr ""
 
 #. translators: 1: refers to review URL at wordpress.org, 2: string to handle notification data
-#: dashboard/index.php:2721
+#: dashboard/index.php:2783
 #, php-format
 msgid "We’d love to hear what you think about its design, features, support… So, please consider <a href=\"%1$s\" target=\"_blank\" %2$s>leaving a review</a>!"
 msgstr ""
 
-#. translators: 1: refers to review URL at wordpress.org, 2: string to handle notification data
-#: dashboard/index.php:2721
+#: dashboard/index.php:2783
 msgid "Please review our Google Reviews plugin"
 msgstr ""
 
@@ -1616,114 +1640,114 @@ msgstr ""
 msgid "Error: Unable to collect remote data from URL: %s"
 msgstr ""
 
-#: dashboard/sync.php:864
+#: dashboard/sync.php:888
 msgid "Error: Empty result."
 msgstr ""
 
-#: dashboard/sync.php:876
+#: dashboard/sync.php:900
 msgid "Empty result"
 msgstr ""
 
-#: dashboard/templates/settings.php:10
-#: dashboard/templates/settings.php:551
+#: dashboard/templates/settings.php:14
+#: dashboard/templates/settings.php:555
 #: wp/templates/widget.php:145
 msgid "Demo Mode"
 msgstr ""
 
 #. translators: 1: Screen reader text start, 2: Screen reader text end
-#: dashboard/templates/settings.php:14
+#: dashboard/templates/settings.php:18
 #, php-format
 msgid "%1$s(left and right arrow)%2$s keys navigate sections"
 msgstr ""
 
-#: dashboard/templates/settings.php:18
-#: dashboard/templates/settings.php:42
+#: dashboard/templates/settings.php:22
+#: dashboard/templates/settings.php:46
 msgid "General"
 msgstr ""
 
-#: dashboard/templates/settings.php:21
-#: dashboard/templates/settings.php:27
-#: dashboard/templates/settings.php:571
+#: dashboard/templates/settings.php:25
+#: dashboard/templates/settings.php:31
+#: dashboard/templates/settings.php:575
 msgid "Shortcodes"
 msgstr ""
 
-#: dashboard/templates/settings.php:24
-#: dashboard/templates/settings.php:438
-#: dashboard/templates/settings.php:576
-#: dashboard/templates/settings.php:692
-#: dashboard/templates/settings.php:1244
-#: dashboard/templates/settings.php:1461
-#: index.php:3632
+#: dashboard/templates/settings.php:28
+#: dashboard/templates/settings.php:442
+#: dashboard/templates/settings.php:580
+#: dashboard/templates/settings.php:696
+#: dashboard/templates/settings.php:1249
+#: dashboard/templates/settings.php:1466
+#: index.php:3696
 #: wp/templates/widget.php:145
 #: wp/block/index.js:105
 msgid "Reviews"
 msgstr ""
 
-#: dashboard/templates/settings.php:30
-#: dashboard/templates/settings.php:1525
+#: dashboard/templates/settings.php:34
+#: dashboard/templates/settings.php:1530
 msgid "Retrieved Data"
 msgstr ""
 
-#: dashboard/templates/settings.php:33
-#: dashboard/templates/settings.php:1587
+#: dashboard/templates/settings.php:37
+#: dashboard/templates/settings.php:1592
 msgid "Advanced"
 msgstr ""
 
-#: dashboard/templates/settings.php:35
-#: dashboard/templates/settings.php:1760
-#: dashboard/templates/settings.php:1769
-#: index.php:3634
+#: dashboard/templates/settings.php:39
+#: dashboard/templates/settings.php:1764
+#: dashboard/templates/settings.php:1773
+#: index.php:3698
 #: wp/block/index.js:161
 msgid "About"
 msgstr ""
 
-#: dashboard/templates/settings.php:40
+#: dashboard/templates/settings.php:44
 msgid "A Google API Key and a Place ID are required"
 msgstr ""
 
-#: dashboard/templates/settings.php:40
+#: dashboard/templates/settings.php:44
 msgid "A Google API Key is required"
 msgstr ""
 
-#: dashboard/templates/settings.php:40
+#: dashboard/templates/settings.php:44
 msgid "A Place ID is required"
 msgstr ""
 
-#: dashboard/templates/settings.php:40
+#: dashboard/templates/settings.php:44
 msgid "The Google API Key and Place ID have different values"
 msgstr ""
 
-#: dashboard/templates/settings.php:40
+#: dashboard/templates/settings.php:44
 msgid "An unknown error has a occurred, please reload this page."
 msgstr ""
 
 #. translators: %s: a URL for a visual guide
-#: dashboard/templates/settings.php:44
+#: dashboard/templates/settings.php:48
 #, php-format
 msgid "Please ask your administrator to set up this plugin using our <a href=\"%s\" class=\"components-external-link\" target=\"_blank\">visual guide</a>."
 msgstr ""
 
-#: dashboard/templates/settings.php:46
-#: dashboard/templates/settings.php:147
-#: dashboard/templates/settings.php:393
+#: dashboard/templates/settings.php:50
+#: dashboard/templates/settings.php:151
+#: dashboard/templates/settings.php:397
 msgid "Google Credentials"
 msgstr ""
 
-#: dashboard/templates/settings.php:50
-#: dashboard/templates/settings.php:396
+#: dashboard/templates/settings.php:54
+#: dashboard/templates/settings.php:400
 msgid "Google API Key"
 msgstr ""
 
 #. translators: 1: URL of Place ID Finder, 2: IP of the web server, 3: Help icon and reveal toggle link
-#: dashboard/templates/settings.php:56
-#: dashboard/templates/settings.php:402
+#: dashboard/templates/settings.php:60
+#: dashboard/templates/settings.php:406
 #, php-format
 msgid "To retrieve data from Google My Business, you’ll need your <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">API Key</a> restricted to the API: <span class=\"highlight\">Places (New) API</span> and IP address: <span class=\"highlight\">%2$s</span> %3$s"
 msgstr ""
 
 #. translators: 1: URL of Google Developer Console, 2: URL of Place API, 3: URL of Google Developer Console, 4: IP of web server, 5: URL for Google billing account
-#: dashboard/templates/settings.php:60
-#: dashboard/templates/settings.php:405
+#: dashboard/templates/settings.php:64
+#: dashboard/templates/settings.php:409
 #, php-format
 msgid ""
 "Create a new project or open an existing project in <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">Google Developer’s Console</a>\n"
@@ -1740,1252 +1764,1255 @@ msgid ""
 msgstr ""
 
 #. translators: %s: a URL for a visual guide
-#: dashboard/templates/settings.php:73
-#: dashboard/templates/settings.php:418
+#: dashboard/templates/settings.php:77
+#: dashboard/templates/settings.php:422
 #, php-format
 msgid "Would you follow this better with diagrams? Check out our <a href=\"%s\" class=\"components-external-link\" target=\"_blank\">visual guide</a>."
 msgstr ""
 
-#: dashboard/templates/settings.php:77
+#: dashboard/templates/settings.php:81
+#: dashboard/templates/settings.php:426
 msgid "Google Place ID"
-msgstr ""
+msgid_plural "Google Places"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: the Google Place Finder URL
-#: dashboard/templates/settings.php:87
+#: dashboard/templates/settings.php:91
 #, php-format
 msgid "You can find your unique Place ID by searching by your business’ name in <a href=\"%s\" class=\"components-external-link\" target=\"_blank\">Google’s Place ID Finder</a>. Single business locations are accepted; coverage areas are not."
 msgstr ""
 
 #. translators: %s: the Google Place Finder URL
-#: dashboard/templates/settings.php:90
+#: dashboard/templates/settings.php:94
 #, php-format
 msgid "Find your business’ name in <a href=\"%s\" class=\"components-external-link\" target=\"_blank\">Google’s Place ID Finder</a>; single business locations are accepted; coverage areas are not accepted."
 msgstr ""
 
-#: dashboard/templates/settings.php:95
-#: dashboard/templates/settings.php:507
+#: dashboard/templates/settings.php:99
+#: dashboard/templates/settings.php:511
 msgid "Preferred Review Language"
 msgstr ""
 
-#: dashboard/templates/settings.php:98
+#: dashboard/templates/settings.php:102
 msgid "No Language Preference"
 msgstr ""
 
-#: dashboard/templates/settings.php:103
-#: dashboard/templates/settings.php:515
+#: dashboard/templates/settings.php:107
+#: dashboard/templates/settings.php:519
 msgid "Translate reviews into this language."
 msgstr ""
 
-#: dashboard/templates/settings.php:107
-#: dashboard/templates/settings.php:497
+#: dashboard/templates/settings.php:111
+#: dashboard/templates/settings.php:501
 msgid "Update Frequency"
 msgstr ""
 
 #. translators: %s: is the translation of “Synchronize Daily”
-#: dashboard/templates/settings.php:114
+#: dashboard/templates/settings.php:118
 #, php-format
 msgid "%s (Recommended)"
 msgstr ""
 
-#: dashboard/templates/settings.php:126
+#: dashboard/templates/settings.php:130
 msgid "Skip and enable Demo mode"
 msgstr ""
 
-#: dashboard/templates/settings.php:143
-#: dashboard/templates/settings.php:151
+#: dashboard/templates/settings.php:147
+#: dashboard/templates/settings.php:155
 msgid "Reviews and Rating"
 msgstr ""
 
-#: dashboard/templates/settings.php:145
-#: dashboard/templates/settings.php:285
-#: dashboard/templates/settings.php:290
+#: dashboard/templates/settings.php:149
+#: dashboard/templates/settings.php:289
+#: dashboard/templates/settings.php:294
 msgid "Structured Data"
 msgstr ""
 
-#: dashboard/templates/settings.php:152
+#: dashboard/templates/settings.php:156
 msgid "The general settings for your reviews and rating elements. Shortcode parameters will take precedence."
 msgstr ""
 
-#: dashboard/templates/settings.php:155
+#: dashboard/templates/settings.php:159
 #: wp/block/index.js:59
 msgid "Theme"
 msgstr ""
 
-#: dashboard/templates/settings.php:158
-#: dashboard/templates/settings.php:691
+#: dashboard/templates/settings.php:162
+#: dashboard/templates/settings.php:695
 #: wp/templates/widget.php:51
 #: wp/block/index.js:61
 msgid "Default"
 msgstr ""
 
-#: dashboard/templates/settings.php:163
+#: dashboard/templates/settings.php:167
 msgid "Recommended for narrow spaces such as a sidebar."
 msgstr ""
 
-#: dashboard/templates/settings.php:164
+#: dashboard/templates/settings.php:168
 msgid "We recommend hiding all reviews with this theme."
 msgstr ""
 
-#: dashboard/templates/settings.php:165
+#: dashboard/templates/settings.php:169
 msgid "We recommend matching the limit to multiples of columns."
 msgstr ""
 
 #. translators: %s: refers to a shortcode parameter
-#: dashboard/templates/settings.php:167
+#: dashboard/templates/settings.php:171
 #, php-format
 msgid "We recommend using the shortcode parameter: <em>%s</em> for further customizations."
 msgstr ""
 
-#: dashboard/templates/settings.php:171
+#: dashboard/templates/settings.php:175
 msgid "Review Limit"
 msgstr ""
 
-#: dashboard/templates/settings.php:175
+#: dashboard/templates/settings.php:179
 msgid "Hide Reviews"
 msgstr ""
 
-#: dashboard/templates/settings.php:176
+#: dashboard/templates/settings.php:180
 msgid "Show Limited Reviews"
 msgstr ""
 
-#: dashboard/templates/settings.php:177
+#: dashboard/templates/settings.php:181
 msgid "Show All Reviews"
 msgstr ""
 
 #. translators: %u: refers number of reviews and must remain intact
-#: dashboard/templates/settings.php:180
+#: dashboard/templates/settings.php:184
 #, php-format
 msgid "You currently have %u active review retrieved from Google Places."
 msgid_plural "You currently have %u active reviews retrieved from Google Places (and imported)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: dashboard/templates/settings.php:184
+#: dashboard/templates/settings.php:188
 msgid "Carousel View"
 msgstr ""
 
-#: dashboard/templates/settings.php:189
+#: dashboard/templates/settings.php:193
 msgid "If set, will enable the carousel with a slide matching the number of reviews set in the view."
 msgstr ""
 
-#: dashboard/templates/settings.php:193
+#: dashboard/templates/settings.php:197
 msgid "Review Sort"
 msgstr ""
 
-#: dashboard/templates/settings.php:203
+#: dashboard/templates/settings.php:207
 msgid "Rating Range"
 msgstr ""
 
-#: dashboard/templates/settings.php:218
+#: dashboard/templates/settings.php:222
 msgid "Review Text Length Range"
 msgstr ""
 
-#: dashboard/templates/settings.php:225
+#: dashboard/templates/settings.php:229
 msgid "Review Excerpt Length"
 msgstr ""
 
 #. translators: %s: refers to a HTML ID, leave unchanged
-#: dashboard/templates/settings.php:231
+#: dashboard/templates/settings.php:235
 #, php-format
 msgid "The characters displayed before a <a href=\"%s\" class=\"void\">… More</a> toggle is shown to reveal the full review text. Leave empty for no excerpt."
 msgstr ""
 
-#: dashboard/templates/settings.php:235
+#: dashboard/templates/settings.php:239
 msgid "Color Scheme"
 msgstr ""
 
-#: dashboard/templates/settings.php:237
-#: dashboard/templates/settings.php:510
-#: dashboard/templates/settings.php:1674
-#: dashboard/templates/settings.php:1680
-#: index.php:3683
-#: index.php:3684
-#: index.php:3685
+#: dashboard/templates/settings.php:241
+#: dashboard/templates/settings.php:514
+#: dashboard/templates/settings.php:1678
+#: dashboard/templates/settings.php:1684
+#: index.php:3747
+#: index.php:3748
+#: index.php:3749
 msgid "None"
 msgstr ""
 
-#: dashboard/templates/settings.php:244
-#: wp/index.php:638
+#: dashboard/templates/settings.php:248
+#: wp/index.php:639
 #: wp/templates/widget.php:46
 #: wp/block/index.js:99
 msgid "Icon"
 msgstr ""
 
-#: dashboard/templates/settings.php:248
-#: dashboard/templates/settings.php:384
+#: dashboard/templates/settings.php:252
+#: dashboard/templates/settings.php:388
 msgid "Choose Image"
 msgstr ""
 
-#: dashboard/templates/settings.php:248
-#: dashboard/templates/settings.php:384
+#: dashboard/templates/settings.php:252
+#: dashboard/templates/settings.php:388
 msgid "Replace"
 msgstr ""
 
-#: dashboard/templates/settings.php:255
+#: dashboard/templates/settings.php:259
 msgid "Shortcode"
 msgstr ""
 
 #. translators: %s: refers to the shortcode section bookmark
-#: dashboard/templates/settings.php:259
+#: dashboard/templates/settings.php:263
 #, php-format
 msgid "View all <a href=\"%s\">shortcodes and parameters</a> for further customization."
 msgstr ""
 
-#: dashboard/templates/settings.php:263
-#: dashboard/templates/settings.php:303
+#: dashboard/templates/settings.php:267
+#: dashboard/templates/settings.php:307
 msgid "Preview"
 msgstr ""
 
 #. translators: %s: refers to Schema URL and name, leave unchanged
-#: dashboard/templates/settings.php:287
+#: dashboard/templates/settings.php:291
 #, php-format
 msgid "Allow search engines to easily read review data for your website using Structured Data %s which includes general business information and recent, relevant and visible reviews."
 msgstr ""
 
 #. translators: %s: refers to the title of a specific page
-#: dashboard/templates/settings.php:296
+#: dashboard/templates/settings.php:300
 #, php-format
 msgid "Enable and insert Structured Data on a specific page: %s."
 msgstr ""
 
-#: dashboard/templates/settings.php:298
+#: dashboard/templates/settings.php:302
 msgid "Enable and insert Structured Data on all pages."
 msgstr ""
 
-#: dashboard/templates/settings.php:300
+#: dashboard/templates/settings.php:304
 msgid "Enable and insert Structured Data on the front page."
 msgstr ""
 
-#: dashboard/templates/settings.php:308
+#: dashboard/templates/settings.php:312
 msgid "Telephone"
 msgstr ""
 
-#: dashboard/templates/settings.php:314
+#: dashboard/templates/settings.php:318
 msgid "Business Type"
 msgstr ""
 
-#: dashboard/templates/settings.php:317
+#: dashboard/templates/settings.php:321
 msgid "Local Business"
 msgstr ""
 
-#: dashboard/templates/settings.php:318
+#: dashboard/templates/settings.php:322
 msgid "Not Applicable/Other"
 msgstr ""
 
-#: dashboard/templates/settings.php:323
+#: dashboard/templates/settings.php:327
 msgid "Airline"
 msgstr ""
 
-#: dashboard/templates/settings.php:324
-#: dashboard/templates/settings.php:327
-#: dashboard/templates/settings.php:330
-#: dashboard/templates/settings.php:333
-#: dashboard/templates/settings.php:336
-#: dashboard/templates/settings.php:339
-#: dashboard/templates/settings.php:342
-#: dashboard/templates/settings.php:345
-#: dashboard/templates/settings.php:348
-#: dashboard/templates/settings.php:351
-#: dashboard/templates/settings.php:354
-#: dashboard/templates/settings.php:357
-#: dashboard/templates/settings.php:360
-#: dashboard/templates/settings.php:363
+#: dashboard/templates/settings.php:328
+#: dashboard/templates/settings.php:331
+#: dashboard/templates/settings.php:334
+#: dashboard/templates/settings.php:337
+#: dashboard/templates/settings.php:340
+#: dashboard/templates/settings.php:343
+#: dashboard/templates/settings.php:346
+#: dashboard/templates/settings.php:349
+#: dashboard/templates/settings.php:352
+#: dashboard/templates/settings.php:355
+#: dashboard/templates/settings.php:358
+#: dashboard/templates/settings.php:361
+#: dashboard/templates/settings.php:364
+#: dashboard/templates/settings.php:367
 msgid "Structured Data Not Available"
 msgstr ""
 
-#: dashboard/templates/settings.php:326
+#: dashboard/templates/settings.php:330
 msgid "Consortium"
 msgstr ""
 
-#: dashboard/templates/settings.php:329
+#: dashboard/templates/settings.php:333
 msgid "Corporation"
 msgstr ""
 
-#: dashboard/templates/settings.php:332
+#: dashboard/templates/settings.php:336
 msgid "Educational Organization"
 msgstr ""
 
-#: dashboard/templates/settings.php:335
+#: dashboard/templates/settings.php:339
 msgid "Funding Scheme"
 msgstr ""
 
-#: dashboard/templates/settings.php:338
+#: dashboard/templates/settings.php:342
 msgid "Government Organization"
 msgstr ""
 
-#: dashboard/templates/settings.php:341
+#: dashboard/templates/settings.php:345
 msgid "Library System"
 msgstr ""
 
-#: dashboard/templates/settings.php:344
+#: dashboard/templates/settings.php:348
 msgid "Medical Organization"
 msgstr ""
 
-#: dashboard/templates/settings.php:347
+#: dashboard/templates/settings.php:351
 msgid "NGO"
 msgstr ""
 
-#: dashboard/templates/settings.php:350
+#: dashboard/templates/settings.php:354
 msgid "News Media Organization"
 msgstr ""
 
-#: dashboard/templates/settings.php:353
+#: dashboard/templates/settings.php:357
 msgid "Performing Group"
 msgstr ""
 
-#: dashboard/templates/settings.php:356
+#: dashboard/templates/settings.php:360
 msgid "Project"
 msgstr ""
 
-#: dashboard/templates/settings.php:359
+#: dashboard/templates/settings.php:363
 msgid "Sports Organization"
 msgstr ""
 
-#: dashboard/templates/settings.php:362
+#: dashboard/templates/settings.php:366
 msgid "Workers Union"
 msgstr ""
 
-#: dashboard/templates/settings.php:369
+#: dashboard/templates/settings.php:373
 msgid "Price Range"
 msgstr ""
 
-#: dashboard/templates/settings.php:372
+#: dashboard/templates/settings.php:376
 msgid "Not Applicable"
 msgstr ""
 
-#: dashboard/templates/settings.php:380
+#: dashboard/templates/settings.php:384
 msgid "Logo"
 msgstr ""
 
-#: dashboard/templates/settings.php:433
+#: dashboard/templates/settings.php:437
 msgid "Current"
 msgstr ""
 
-#: dashboard/templates/settings.php:434
+#: dashboard/templates/settings.php:438
 msgid "Name"
 msgstr ""
 
-#: dashboard/templates/settings.php:436
-#: dashboard/templates/settings.php:1535
-#: index.php:3665
+#: dashboard/templates/settings.php:440
+#: dashboard/templates/settings.php:1540
+#: index.php:3729
 #: wp/block/index.js:45
 msgid "Place ID"
 msgstr ""
 
-#: dashboard/templates/settings.php:437
-#: index.php:3658
+#: dashboard/templates/settings.php:441
+#: index.php:3722
 #: wp/block/index.js:101
 msgid "Rating"
 msgstr ""
 
-#: dashboard/templates/settings.php:439
+#: dashboard/templates/settings.php:443
 msgid "Added"
 msgstr ""
 
-#: dashboard/templates/settings.php:450
-#: dashboard/templates/settings.php:451
+#: dashboard/templates/settings.php:454
+#: dashboard/templates/settings.php:455
 msgid "Unknown Place"
 msgstr ""
 
-#: dashboard/templates/settings.php:471
+#: dashboard/templates/settings.php:475
 msgid "Use a new Place ID"
 msgstr ""
 
-#: dashboard/templates/settings.php:483
+#: dashboard/templates/settings.php:487
 msgid "Delete selected places and reviews"
 msgstr ""
 
 #. translators: %s: the Google Place Finder URL
-#: dashboard/templates/settings.php:489
+#: dashboard/templates/settings.php:493
 #, php-format
 msgid "You can find your unique Place ID by searching by your business’ name in <a href=\"%s\" class=\"components-external-link\" target=\"_blank\">Google’s Place ID Finder</a>. Single business locations are accepted; coverage areas are not accepted."
 msgstr ""
 
 #. translators: 1: the Google Place Finder URL, 2: the URL of the business in Google Maps
-#: dashboard/templates/settings.php:492
+#: dashboard/templates/settings.php:496
 #, php-format
 msgid "Find your business’ name in <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">Google’s Place ID Finder</a>; single business locations are accepted; coverage areas are not. You may edit the business’ name in <a href=\"%2$s\" class=\"components-external-link\" target=\"_blank\">Google Maps</a>."
 msgstr ""
 
-#: dashboard/templates/settings.php:517
+#: dashboard/templates/settings.php:521
 msgid "Google translates the review text into this language. It doesn’t change which reviews are selected."
 msgstr ""
 
-#: dashboard/templates/settings.php:519
+#: dashboard/templates/settings.php:523
 msgid "This influences which reviews Google returns as well as their wording."
 msgstr ""
 
-#: dashboard/templates/settings.php:525
+#: dashboard/templates/settings.php:529
 msgid "Review Retrieval"
 msgstr ""
 
-#: dashboard/templates/settings.php:528
+#: dashboard/templates/settings.php:532
 msgid "Retrieve relevant reviews only"
 msgstr ""
 
-#: dashboard/templates/settings.php:529
+#: dashboard/templates/settings.php:533
 msgid "Retrieve new reviews only"
 msgstr ""
 
-#: dashboard/templates/settings.php:530
+#: dashboard/templates/settings.php:534
 msgid "Retrieve reviews based on current review sort"
 msgstr ""
 
-#: dashboard/templates/settings.php:531
+#: dashboard/templates/settings.php:535
 msgid "Retrieve both new and relevant reviews"
 msgstr ""
 
-#: dashboard/templates/settings.php:533
-#: dashboard/templates/settings.php:534
+#: dashboard/templates/settings.php:537
+#: dashboard/templates/settings.php:538
 msgid "This option will disrupt review sorting by relevance."
 msgstr ""
 
-#: dashboard/templates/settings.php:539
+#: dashboard/templates/settings.php:543
 msgid "Local Images"
 msgstr ""
 
-#: dashboard/templates/settings.php:541
+#: dashboard/templates/settings.php:545
 msgid "Store images locally rather than using Google’s CDN"
 msgstr ""
 
-#: dashboard/templates/settings.php:545
+#: dashboard/templates/settings.php:549
 msgid "Clean Retrieved Data"
 msgstr ""
 
-#: dashboard/templates/settings.php:547
+#: dashboard/templates/settings.php:551
 msgid "Additional sanitization of retrieved data — emoticons are removed from text"
 msgstr ""
 
-#: dashboard/templates/settings.php:553
+#: dashboard/templates/settings.php:557
 msgid "Enable Demo Mode with dummy data"
 msgstr ""
 
-#: dashboard/templates/settings.php:565
+#: dashboard/templates/settings.php:569
 msgid "Examples"
 msgstr ""
 
-#: dashboard/templates/settings.php:566
-#: dashboard/templates/settings.php:683
+#: dashboard/templates/settings.php:570
+#: dashboard/templates/settings.php:687
 msgid "Parameters"
 msgstr ""
 
-#: dashboard/templates/settings.php:567
-#: dashboard/templates/settings.php:1236
+#: dashboard/templates/settings.php:571
+#: dashboard/templates/settings.php:1241
 msgid "HTML Classes"
 msgstr ""
 
 #. translators: %s: URL for Shortcode Demonstration Website
-#: dashboard/templates/settings.php:573
+#: dashboard/templates/settings.php:577
 #, php-format
 msgid "Here is a selection of Shortcodes. You can find more Shortcode examples with their output in the <a href=\"%s\" class=\"components-external-link\" target=\"_blank\">demonstration website</a>."
 msgstr ""
 
-#: dashboard/templates/settings.php:579
+#: dashboard/templates/settings.php:583
 msgid "Google reviews"
 msgstr ""
 
-#: dashboard/templates/settings.php:583
+#: dashboard/templates/settings.php:587
 msgid "Google reviews (IDs)"
 msgstr ""
 
-#: dashboard/templates/settings.php:587
+#: dashboard/templates/settings.php:591
 msgid "Google reviews (options)"
 msgstr ""
 
-#: dashboard/templates/settings.php:632
-#: dashboard/templates/settings.php:693
-#: dashboard/templates/settings.php:1245
+#: dashboard/templates/settings.php:636
+#: dashboard/templates/settings.php:697
+#: dashboard/templates/settings.php:1250
 #: wp/block/index.js:157
 msgid "Links"
 msgstr ""
 
-#: dashboard/templates/settings.php:635
+#: dashboard/templates/settings.php:639
 msgid "Google reviews link"
 msgstr ""
 
-#: dashboard/templates/settings.php:636
 #: dashboard/templates/settings.php:640
-#: dashboard/templates/settings.php:643
-#: dashboard/templates/settings.php:646
+#: dashboard/templates/settings.php:644
+#: dashboard/templates/settings.php:647
+#: dashboard/templates/settings.php:650
 msgid "Our Reviews on Google"
 msgstr ""
 
-#: dashboard/templates/settings.php:639
+#: dashboard/templates/settings.php:643
 msgid "Google reviews link (options)"
 msgstr ""
 
-#: dashboard/templates/settings.php:649
+#: dashboard/templates/settings.php:653
 msgid "Write a Google review link"
 msgstr ""
 
-#: dashboard/templates/settings.php:650
+#: dashboard/templates/settings.php:654
 msgid "Leave Your Review on Google"
 msgstr ""
 
-#: dashboard/templates/settings.php:653
+#: dashboard/templates/settings.php:657
 msgid "Google Maps link"
 msgstr ""
 
-#: dashboard/templates/settings.php:654
+#: dashboard/templates/settings.php:658
 msgid "View Location on Google Maps"
 msgstr ""
 
-#: dashboard/templates/settings.php:657
-#: index.php:3659
+#: dashboard/templates/settings.php:661
+#: index.php:3723
 msgid "Text"
 msgstr ""
 
-#: dashboard/templates/settings.php:660
+#: dashboard/templates/settings.php:664
 msgid "Google rating"
 msgstr ""
 
-#: dashboard/templates/settings.php:664
+#: dashboard/templates/settings.php:668
 msgid "Google review count"
 msgstr ""
 
-#: dashboard/templates/settings.php:668
+#: dashboard/templates/settings.php:672
 msgid "Google reviews URL"
 msgstr ""
 
-#: dashboard/templates/settings.php:672
+#: dashboard/templates/settings.php:676
 msgid "Write a Google review URL"
 msgstr ""
 
-#: dashboard/templates/settings.php:676
+#: dashboard/templates/settings.php:680
 msgid "Google Maps URL"
 msgstr ""
 
-#: dashboard/templates/settings.php:684
+#: dashboard/templates/settings.php:688
 msgid "There are quite a wide range of parameters that are accepted, so a guide will help cover all the possibilities to customize the output of your reviews, links and text. Shortcode parameters will override the values set in the General section. All parameters are optional."
 msgstr ""
 
-#: dashboard/templates/settings.php:688
+#: dashboard/templates/settings.php:692
 msgid "Parameter"
 msgstr ""
 
-#: dashboard/templates/settings.php:689
-#: dashboard/templates/settings.php:1243
+#: dashboard/templates/settings.php:693
+#: dashboard/templates/settings.php:1248
 msgid "Description"
 msgstr ""
 
-#: dashboard/templates/settings.php:690
+#: dashboard/templates/settings.php:694
 msgid "Accepted Values"
 msgstr ""
 
 #. translators: 1: shortcode attribute keyword example, 2: another shortcode attribute keyword example
-#: dashboard/templates/settings.php:698
+#: dashboard/templates/settings.php:702
 #, php-format
 msgid "Set the output type for the shortcode. Types can also be passed directly as a valueless attribute (e.g. <em>%1$s</em> or <em>%2$s</em>) instead of using this parameter."
 msgstr ""
 
 #. translators: 1: NULL as a parameter value, 2: Numerical zero as a parameter value
-#: dashboard/templates/settings.php:707
+#: dashboard/templates/settings.php:711
 #, php-format
 msgid "Simply sets the number of reviews you would like listed. Do not set or leave this empty (<span class=\"code\">%1$s</span>) = all reviews and <span class=\"code\">%2$s</span> = hide reviews."
 msgstr ""
 
 #. translators: %s: parameter value for NULL
-#: dashboard/templates/settings.php:716
+#: dashboard/templates/settings.php:720
 #, php-format
 msgid "Your preference for sorting when 2 or more reviews are displayed. Leave empty (<span class=\"code\">%s</span>) to sort by Google’s relevance."
 msgstr ""
 
-#: dashboard/templates/settings.php:724
+#: dashboard/templates/settings.php:728
 msgid "When the limit is 1 or more, you can offset the review results to &ldquo;jump&rdquo; forward."
 msgstr ""
 
 #. translators: %s: bookmark for limit parameter
-#: dashboard/templates/settings.php:733
+#: dashboard/templates/settings.php:737
 #, php-format
 msgid "Enable a review carousel. There must be two or more reviews with the view number always less than the <a href=\"%s\">limit</a>."
 msgstr ""
 
 #. translators: %s: bookmark for reviews
-#: dashboard/templates/settings.php:742
+#: dashboard/templates/settings.php:746
 #, php-format
 msgid "Show an individual review or set of reviews by their ID (see <a href=\"%s\">Reviews</a>); order is preserved; use a comma separated list for multiple IDs."
 msgstr ""
 
-#: dashboard/templates/settings.php:750
-msgid "If you have more than one Place in the retrieved reviews, you can filter by the Place ID. Only the active Place will receive new reviews and data."
+#. translators: 1: example Place reference shown beside each Place, 2: parameter value for every Place
+#: dashboard/templates/settings.php:755
+#, php-format
+msgid "Filter reviews by Place, using one or more Place IDs, the <em>%1$s</em> references shown beside each Place, or <em>%2$s</em> for all of them; comma separated list accepted. Only the active Place receives new reviews and data."
 msgstr ""
 
-#: dashboard/templates/settings.php:751
+#: dashboard/templates/settings.php:756
 msgid "String"
 msgstr ""
 
-#: dashboard/templates/settings.php:758
+#: dashboard/templates/settings.php:763
 msgid "Filter results based on the language using the two letter language code. Empty reviews have no language will always appear."
 msgstr ""
 
 #. translators: example two character language codes, lowercase, start with local language
-#: dashboard/templates/settings.php:759
+#: dashboard/templates/settings.php:764
 msgid "en, fr, de, …"
 msgstr ""
 
 #. translators: 1: example CSS class added to a review item element, 2: data-language attribute name, 3: data-translated attribute name
-#: dashboard/templates/settings.php:766
+#: dashboard/templates/settings.php:771
 #, php-format
 msgid "Add a language CSS class (e.g. <span class=\"code\">%1$s</span>) plus <span class=\"code\">%2$s</span> and <span class=\"code\">%3$s</span> attributes to each review item. Enabled automatically when the language parameter is set."
 msgstr ""
 
-#: dashboard/templates/settings.php:772
-#: index.php:3676
+#: dashboard/templates/settings.php:777
+#: index.php:3740
 msgid "Show"
 msgstr ""
 
 #. translators: %s: bookmark for HTML classes
-#: dashboard/templates/settings.php:775
+#: dashboard/templates/settings.php:780
 #, php-format
 msgid "Set a theme based on your overall visual requirements. You may use their combination of <a href=\"%s\">class names</a> (recommended) or the full text name (not recommended). These values match with the class attribute set to the main HTML element."
 msgstr ""
 
-#: dashboard/templates/settings.php:783
+#: dashboard/templates/settings.php:788
 msgid "Set a color scheme based on your overall visual requirements. These values match with the class attribute set to the main HTML element."
 msgstr ""
 
-#: dashboard/templates/settings.php:791
+#: dashboard/templates/settings.php:796
 msgid "Set to filter out any ratings that fall below this minimum value."
 msgstr ""
 
-#: dashboard/templates/settings.php:799
+#: dashboard/templates/settings.php:804
 msgid "Set to filter out any ratings that lie above this maximum value."
 msgstr ""
 
 #. translators: %s: is a list of parameters and should remain unchanged
-#: dashboard/templates/settings.php:808
+#: dashboard/templates/settings.php:813
 #, php-format
 msgid "Show or hide the summary section — containing the icon, business name, vicinity and rating. You may also list individual elements that match the parameters: %s; as a list separated by commas."
 msgstr ""
 
-#: dashboard/templates/settings.php:816
+#: dashboard/templates/settings.php:821
 msgid "Show or hide business icon — or specify your own image replacement (jpg, jpeg, png, gif, svg extensions are supported)."
 msgstr ""
 
-#: dashboard/templates/settings.php:824
+#: dashboard/templates/settings.php:829
 msgid "Show or hide business name — or specify your own choice of business name."
 msgstr ""
 
-#: dashboard/templates/settings.php:825
-#: dashboard/templates/settings.php:833
-#: dashboard/templates/settings.php:919
-#: dashboard/templates/settings.php:927
-#: dashboard/templates/settings.php:960
-#: dashboard/templates/settings.php:994
-#: dashboard/templates/settings.php:1002
-#: dashboard/templates/settings.php:1111
+#: dashboard/templates/settings.php:830
+#: dashboard/templates/settings.php:838
+#: dashboard/templates/settings.php:924
+#: dashboard/templates/settings.php:932
+#: dashboard/templates/settings.php:965
+#: dashboard/templates/settings.php:999
+#: dashboard/templates/settings.php:1007
+#: dashboard/templates/settings.php:1116
 msgid "Any string"
 msgstr ""
 
-#: dashboard/templates/settings.php:832
+#: dashboard/templates/settings.php:837
 msgid "Show or hide business vicinity according to Google — or specify your own text replacement."
 msgstr ""
 
-#: dashboard/templates/settings.php:840
+#: dashboard/templates/settings.php:845
 msgid "Show or hide number of the overall rating."
 msgstr ""
 
 #. translators: 1: parameter value for CSS, 2: parameter value for specific colors
-#: dashboard/templates/settings.php:849
+#: dashboard/templates/settings.php:854
 #, php-format
 msgid "Show or hide stars for the overall rating, with an option to override default orange color for stars in the overall rating. Set as <em>%1$s</em> to mirror the style sheet rule <em>%2$s</em>."
 msgstr ""
 
-#: dashboard/templates/settings.php:850
-#: dashboard/templates/settings.php:859
+#: dashboard/templates/settings.php:855
+#: dashboard/templates/settings.php:864
 msgid "Any valid color string"
 msgstr ""
 
 #. translators: 1: parameter value for CSS, 2: parameter value for specific colors
-#: dashboard/templates/settings.php:858
+#: dashboard/templates/settings.php:863
 #, php-format
 msgid "Optionally override the default gray color for stars in the overall rating. Set as <em>%1$s</em> to mirror the style sheet rule <em>%2$s</em>."
 msgstr ""
 
-#: dashboard/templates/settings.php:866
+#: dashboard/templates/settings.php:871
 msgid "Show or hide total review/rating count."
 msgstr ""
 
 #. translators: 1: A reference to the string %u, keep example in an alternative language, using something other than Spanish is acceptable
-#: dashboard/templates/settings.php:875
+#: dashboard/templates/settings.php:880
 #, php-format
 msgid "Word displayed after the total review/rating count number in the summary. Accepts %1$s to set placement of review/rating count (e.g. <em>Tenemos %1$s comentarios</em>). For completeness, you may separate singular and plural with , or / characters."
 msgstr ""
 
-#: dashboard/templates/settings.php:876
-#: dashboard/templates/settings.php:969
-#: dashboard/templates/settings.php:1161
-#: dashboard/templates/settings.php:1169
-#: dashboard/templates/settings.php:1177
-#: dashboard/templates/settings.php:1185
-#: dashboard/templates/settings.php:1194
+#: dashboard/templates/settings.php:881
+#: dashboard/templates/settings.php:974
+#: dashboard/templates/settings.php:1166
+#: dashboard/templates/settings.php:1174
+#: dashboard/templates/settings.php:1182
+#: dashboard/templates/settings.php:1190
+#: dashboard/templates/settings.php:1199
 msgid "Any valid string"
 msgstr ""
 
-#: dashboard/templates/settings.php:877
-#: dashboard/templates/settings.php:1462
+#: dashboard/templates/settings.php:882
+#: dashboard/templates/settings.php:1467
 #: wp/index.php:405
 msgid "review"
 msgstr ""
 
-#: dashboard/templates/settings.php:877
-#: dashboard/templates/settings.php:1462
+#: dashboard/templates/settings.php:882
+#: dashboard/templates/settings.php:1467
 #: wp/index.php:405
 msgid "reviews"
 msgstr ""
 
 #. translators: %s: parameter value for FALSE
-#: dashboard/templates/settings.php:884
+#: dashboard/templates/settings.php:889
 #, php-format
 msgid "Animate the rating stars on view, load or set as static (<span class=\"code\">%s</span>)."
 msgstr ""
 
-#: dashboard/templates/settings.php:892
+#: dashboard/templates/settings.php:897
 msgid "Show or hide all review text leaving just the names, ratings and relative times."
 msgstr ""
 
 #. translators: 1: NULL as a parameter value, 2: Numerical zero as a parameter value
-#: dashboard/templates/settings.php:901
+#: dashboard/templates/settings.php:906
 #, php-format
 msgid "Filter by a minimum review text character count. Empty (<span class=\"code\">%1$s</span>) or <span class=\"code\">%2$s</span> = no minimum. "
 msgstr ""
 
 #. translators: 1: NULL as a parameter value, 2: Numerical zero as a parameter value
-#: dashboard/templates/settings.php:910
+#: dashboard/templates/settings.php:915
 #, php-format
 msgid "Filter by a maximum review text character count. Empty (<span class=\"code\">%1$s</span>) = no maximum. <span class=\"code\">%2$s</span> = no review text. "
 msgstr ""
 
-#: dashboard/templates/settings.php:918
+#: dashboard/templates/settings.php:923
 msgid "Require a specific word or words in review text. Case insensitive; full word match. Multiple required words as a comma separated list."
 msgstr ""
 
-#: dashboard/templates/settings.php:926
+#: dashboard/templates/settings.php:931
 msgid "Filter out reviews containing a specific word or words. Case insensitive; full word match. Multiple required words as a comma separated list."
 msgstr ""
 
-#: dashboard/templates/settings.php:934
+#: dashboard/templates/settings.php:939
 msgid "Apply basic formatting to the review text such as replacing newlines with punctuation and space."
 msgstr ""
 
-#: dashboard/templates/settings.php:942
+#: dashboard/templates/settings.php:947
 msgid "Set a fixed height for all reviews text within the list of reviews. Longer reviews will have a vertical scroll. Units required."
 msgstr ""
 
-#: dashboard/templates/settings.php:943
+#: dashboard/templates/settings.php:948
 msgid "Any valid CSS value"
 msgstr ""
 
 #. translators: %s: parameter value for NULL
-#: dashboard/templates/settings.php:951
+#: dashboard/templates/settings.php:956
 #, php-format
 msgid "Characters in review text to show before a &ldquo;more&rdquo; toggle link is shown to expand the remainder of the review. Empty (<span class=\"code\">%s</span>) = no excerpt; show all review text."
 msgstr ""
 
-#: dashboard/templates/settings.php:959
+#: dashboard/templates/settings.php:964
 msgid "Text to use in the &ldquo;more&rdquo; toggle link."
 msgstr ""
 
-#: dashboard/templates/settings.php:961
+#: dashboard/templates/settings.php:966
 #: wp/index.php:406
 #: wp/widget.php:458
 msgid "More"
 msgstr ""
 
 #. translators: use local language version at php.net if available
-#: dashboard/templates/settings.php:968
+#: dashboard/templates/settings.php:973
 msgid "Format review submission dates using either the <a href=\"https://www.php.net/manual/en/datetime.format.php\" class=\"components-external-link\" target=\"_blank\">PHP date</a>, relative text or hide this entirely. Imported review dates will be an approximation."
 msgstr ""
 
-#: dashboard/templates/settings.php:976
+#: dashboard/templates/settings.php:981
 msgid "Set the entire element as a link to all reviews listed externally at Google (only if no reviews listed). Automatically added to Badge theme when no reviews are showing."
 msgstr ""
 
-#: dashboard/templates/settings.php:977
+#: dashboard/templates/settings.php:982
 msgid "URL string"
 msgstr ""
 
-#. translators: 1: parameter value for switching author name in review listings, 2: parameter value for setting author details to appear inline in the review listings
-#: dashboard/templates/settings.php:985
+#. translators: 1: parameter value for review links, 2: parameter value for write review links, 3: parameter value for author links, 4: parameter value for rendering internal controls as buttons
+#: dashboard/templates/settings.php:990
 #, php-format
-msgid "Disable some or all external links: <em>%1$s</em>, <em>%2$s</em> or <em>%3$s</em>; comma separated list accepted."
+msgid "Disable some or all links: <em>%1$s</em>, <em>%2$s</em> or <em>%3$s</em>; <em>%4$s</em> uses buttons for the More link and navigation. Comma separated list accepted."
 msgstr ""
 
-#: dashboard/templates/settings.php:993
+#: dashboard/templates/settings.php:998
 msgid "Show a link/button for all reviews listed externally at Google. Specify custom text string to appear as the link text. This is hidden by default."
 msgstr ""
 
-#: dashboard/templates/settings.php:1001
+#: dashboard/templates/settings.php:1006
 msgid "Show a link/button to allow a visitor to leave a review at Google. Specify custom text string to appear as the link text. This is hidden by default."
 msgstr ""
 
-#: dashboard/templates/settings.php:1009
+#: dashboard/templates/settings.php:1014
 msgid "Override the default “read reviews” URL to one of your own choosing."
 msgstr ""
 
-#: dashboard/templates/settings.php:1010
-#: dashboard/templates/settings.php:1018
+#: dashboard/templates/settings.php:1015
+#: dashboard/templates/settings.php:1023
 msgid "Any valid URL"
 msgstr ""
 
-#: dashboard/templates/settings.php:1017
+#: dashboard/templates/settings.php:1022
 msgid "Override the default “write a review” URL to one of your own choosing."
 msgstr ""
 
-#: dashboard/templates/settings.php:1025
+#: dashboard/templates/settings.php:1030
 msgid "Show or hide users’ avatars — or specify your own [single] image replacement (jpg, jpeg, png, gif, svg extensions are supported)."
 msgstr ""
 
 #. translators: example path to image, include forward slashes
-#: dashboard/templates/settings.php:1026
+#: dashboard/templates/settings.php:1031
 msgid "/url/to/image.jpg"
 msgstr ""
 
-#: dashboard/templates/settings.php:1033
+#: dashboard/templates/settings.php:1038
 msgid "Enable either eager or lazy loading for all linked images."
 msgstr ""
 
-#: dashboard/templates/settings.php:1041
+#: dashboard/templates/settings.php:1046
 msgid "Load the business icon and reviewer avatars from locally stored copies rather than Google&rsquo;s CDN. Recommended for GDPR compliance and performance. Requires images to have been previously imported."
 msgstr ""
 
 #. translators: do not alter some words in the brackets — initials, last name initials — as these must remain in English. lowercase
-#: dashboard/templates/settings.php:1049
+#: dashboard/templates/settings.php:1054
 msgid "Control the format of reviewers’ names such as (e.g. initials or last name initials). Options for case selection and formatting can be combined."
 msgstr ""
 
 #. translators: 1: parameter value for switching author name in review listings, 2: parameter value for setting author details to appear inline in the review listings, 3: list of available elements
-#: dashboard/templates/settings.php:1058
+#: dashboard/templates/settings.php:1063
 #, php-format
 msgid "Change the ordering within review item: review text may be set to appear at the top of each entry. Add <em>%1$s</em> to switch the author’s avatar and name with stars and date. Add <em>%2$s</em> to set the author name, stars and date inline. Individual elements can be set and ordered using a comma separated list (e.g. <em>%3$s</em>)."
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: parameter for view, 3: bookmark for interval parameter, 4: parameter for interval
-#: dashboard/templates/settings.php:1067
+#: dashboard/templates/settings.php:1072
 #, php-format
 msgid "In the carousel, set a specific number of slides to play. The carousel must active with the following parameters: <a href=\"%1$s\">%2$s</a> and <a href=\"%3$s\">%4$s</a>."
 msgstr ""
 
 #. translators: 1: number/text used for infinite loop, 2: boolean value used for infinite loop, 3: bookmark for view parameter, 4: parameter for view, 5: bookmark for interval parameter, 6: parameter for interval
-#: dashboard/templates/settings.php:1076
+#: dashboard/templates/settings.php:1081
 #, php-format
 msgid "Specify the number of complete loops to automatically play through a set of slides. Set to <span class=\"code\">%1$s</span> or <span class=\"code\">%2$s</span> for an infinite loop. Carousel must be active with both parameters set: <a href=\"%3$s\">%4$s</a> and <a href=\"%5$s\">%6$s</a>."
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: parameter for carousel, 3: number/text used for infinite loop
-#: dashboard/templates/settings.php:1085
+#: dashboard/templates/settings.php:1090
 #, php-format
 msgid "Interval time in seconds for each slide. Ensure carousel is active with <a href=\"%1$s\">%2$s</a> and either <a href=\"%3$s\">%4$s</a> or <a href=\"%5$s\">%6$s</a> set."
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: view parameter name
-#: dashboard/templates/settings.php:1093
+#: dashboard/templates/settings.php:1098
 #, php-format
 msgid "Set a CSS transition class name for carousel slide changes. Ensure the carousel is active with <a href=\"%1$s\">%2$s</a>."
 msgstr ""
 
-#. translators: 1: bookmark for view parameter, 2: view parameter name
-#: dashboard/templates/settings.php:1094
+#: dashboard/templates/settings.php:1099
 msgid "Any valid CSS class string"
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: view parameter name, 3: bookmark for transition parameter, 4: transition parameter name
-#: dashboard/templates/settings.php:1101
+#: dashboard/templates/settings.php:1106
 #, php-format
 msgid "Duration in seconds for the carousel slide transition. Requires <a href=\"%1$s\">%2$s</a> and <a href=\"%3$s\">%4$s</a> to be set."
 msgstr ""
 
-#. translators: 1: bookmark for view parameter, 2: view parameter name, 3: bookmark for transition parameter, 4: transition parameter name
-#: dashboard/templates/settings.php:1102
+#: dashboard/templates/settings.php:1107
 msgid "Float:"
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: parameter for carousel, 3: number/text used for infinite loop
-#: dashboard/templates/settings.php:1110
+#: dashboard/templates/settings.php:1115
 #, php-format
 msgid "Specify a bullet design or character for a carousel’s navigation. Disable navigation with <span class=\"code\">%1$s</span>. Ensure carousel is active with <a href=\"%2$s\">%3$s</a>."
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: view parameter name
-#: dashboard/templates/settings.php:1118
+#: dashboard/templates/settings.php:1123
 #, php-format
 msgid "Enable or disable cursor and touch-swipe navigation for a carousel. Ensure the carousel is active with <a href=\"%1$s\">%2$s</a>."
 msgstr ""
 
 #. translators: 1: bookmark for view parameter, 2: view parameter name
-#: dashboard/templates/settings.php:1126
+#: dashboard/templates/settings.php:1131
 #, php-format
 msgid "Enable or disable drag and swipe navigation for a carousel. Ensure the carousel is active with <a href=\"%1$s\">%2$s</a>."
 msgstr ""
 
 #. translators: for the moment, leave powered by Google unchanged — title attribute exists for other languages
-#: dashboard/templates/settings.php:1134
+#: dashboard/templates/settings.php:1139
 msgid "Show or hide the &ldquo;powered by Google&rdquo; attribution."
 msgstr ""
 
 #. translators: 1: heading HTML tag, 2: another heading HTML tag
-#: dashboard/templates/settings.php:1143
+#: dashboard/templates/settings.php:1148
 #, php-format
 msgid "Set your own HTML tags for elements such as replacing <span class=\"code\">%1$s</span> with <span class=\"code\">%2$s</span>. Any sequence length accepted; separated by commas for: heading, vicinity, rating, list, list item, buttons, attribution and errors."
 msgstr ""
 
 #. translators: 1: type parameter value for structured data output
-#: dashboard/templates/settings.php:1151
+#: dashboard/templates/settings.php:1156
 #, php-format
 msgid "Toggle the outer wrapper element around the <span class=\"code\">%s</span> output. Set to false to return the raw JSON-LD without a wrapping tag."
 msgstr ""
 
 #. translators: %s: refers the ID of the next section and should remain unchanged
-#: dashboard/templates/settings.php:1160
+#: dashboard/templates/settings.php:1165
 #, php-format
 msgid "Set the class attribute for main HTML element or the single anchor link. Refer to the <a href=\"%s\">HTML Classes</a> for a comprehensive list of pre-defined styles and triggers. Separated by spaces; not commas."
 msgstr ""
 
-#: dashboard/templates/settings.php:1168
+#: dashboard/templates/settings.php:1173
 msgid "Specifically set the class attribute for a link or links. Separated by spaces; not commas."
 msgstr ""
 
-#: dashboard/templates/settings.php:1176
+#: dashboard/templates/settings.php:1181
 msgid "Set the class attribute for the Google reviews link only. Separated by spaces; not commas."
 msgstr ""
 
-#: dashboard/templates/settings.php:1184
+#: dashboard/templates/settings.php:1189
 msgid "Set the class attribute for the Write a Google review link only. Separated by spaces; not commas."
 msgstr ""
 
 #. translators: 1: the target attribute 2: parameter value for NULL
-#: dashboard/templates/settings.php:1193
+#: dashboard/templates/settings.php:1198
 #, php-format
 msgid "Set the anchor link’s <a href=\"https://www.w3schools.com/tags/att_a_target.asp\" class=\"components-external-link\" target=\"_blank\">%1$s</a>. Empty (<span class=\"code\">%2$s</span>) to remove attribute."
 msgstr ""
 
 #. translators: 1: the rel attribute 2: parameter value for NULL
-#: dashboard/templates/settings.php:1202
+#: dashboard/templates/settings.php:1207
 #, php-format
 msgid "Set the anchor link’s <a href=\"https://www.w3schools.com/tags/att_a_rel.asp\" class=\"components-external-link\" target=\"_blank\"><abbr title=\"relationship\">%1$s</abbr> attribute</a>. Empty (<span class=\"code\">%2$s</span>) to remove attribute."
 msgstr ""
 
-#: dashboard/templates/settings.php:1210
+#: dashboard/templates/settings.php:1215
 msgid "Choose to not load the style sheet that makes your rating and reviews look good. <em>Not recommended as a parameter.</em>"
 msgstr ""
 
 #. translators: 1: parameter value for HTML entities used in overall rating star, 2: bookmark link, 3: parameter value to trigger script for previous version of plugin
-#: dashboard/templates/settings.php:1219
+#: dashboard/templates/settings.php:1224
 #, php-format
 msgid "If the stars aren’t aligning in the overall rating, you can modify this value to adjust the width. Only applicable when used with stars parameter: <em>%1$s</em> or <a href=\"%2$s\">class parameter</a>: <em>%3$s</em>."
 msgstr ""
 
-#: dashboard/templates/settings.php:1220
+#: dashboard/templates/settings.php:1225
 msgid "Positive float number:"
 msgstr ""
 
 #. translators: 1: WP_DEBUG definition name, 2: WordPress configuration file name
-#: dashboard/templates/settings.php:1228
+#: dashboard/templates/settings.php:1233
 #, php-format
 msgid "You can choose to hide error notices caused by lack of reviews, filtering that leads to no reviews or lack of source data. Defaults to <span class=\"code\">%1$s</span> if defined in <em>%2$s</em>."
 msgstr ""
 
 #. translators: 1: bookmark for parameter theme, 2: name of theme parameter, 3: bookmark for parameter class, 4: name of class parameter
-#: dashboard/templates/settings.php:1238
+#: dashboard/templates/settings.php:1243
 #, php-format
 msgid "Stylistically, you may wish to make changes that are beyond the list of themes. Here is a list of HTML classes that can be used by <a href=\"%1$s\">%2$s</a> or <a href=\"%3$s\">%4$s</a> parameter to set your design and functionality preferences."
 msgstr ""
 
-#: dashboard/templates/settings.php:1242
+#: dashboard/templates/settings.php:1247
 msgid "Class"
 msgstr ""
 
-#: dashboard/templates/settings.php:1250
+#: dashboard/templates/settings.php:1255
 msgid "This is the default theme and implied, so it doesn’t need to be specified."
 msgstr ""
 
-#: dashboard/templates/settings.php:1256
+#: dashboard/templates/settings.php:1261
 msgid "For pages or sections with dark backgrounds — some text and icons have their colors inverted compared to the default, light background."
 msgstr ""
 
-#: dashboard/templates/settings.php:1262
+#: dashboard/templates/settings.php:1267
 msgid "Uses fonts, styling and sizing found in the Google review listings."
 msgstr ""
 
-#: dashboard/templates/settings.php:1268
+#: dashboard/templates/settings.php:1273
 msgid "A more compact version to summarize your business’ listing on Google, better without reviews."
 msgstr ""
 
-#: dashboard/templates/settings.php:1274
+#: dashboard/templates/settings.php:1279
 msgid "Even smaller styling of fonts with some elements hidden by default. Works well with badge to summarize your business’ listing on Google. Recommend setting your own max-width value in your style sheet."
 msgstr ""
 
-#: dashboard/templates/settings.php:1280
+#: dashboard/templates/settings.php:1285
 msgid "If the shortcode is placed in a narrow container and text or elements are jumping to a new lines, try applying this class to handle the narrow space in a neater fashion."
 msgstr ""
 
-#: dashboard/templates/settings.php:1286
+#: dashboard/templates/settings.php:1291
 msgid "Centrally align all text and elements. Can be applied to any theme but some may already share its styling."
 msgstr ""
 
 #. translators: 1: the English class name number two, 2: the English class name number three, 3: the English class name number four, 4: the English class name number five, 5: the English class name number six
-#: dashboard/templates/settings.php:1293
+#: dashboard/templates/settings.php:1298
 #, php-format
 msgid "Place reviews into multiple columns; requires an accompanying class: %1$s, %2$s, %3$s, %4$s or %5$s."
 msgstr ""
 
-#: dashboard/templates/settings.php:1299
+#: dashboard/templates/settings.php:1304
 msgid "Set to two columns, must be used with columns class."
 msgstr ""
 
-#: dashboard/templates/settings.php:1305
+#: dashboard/templates/settings.php:1310
 msgid "Set to three columns, must be used with columns class."
 msgstr ""
 
-#: dashboard/templates/settings.php:1311
+#: dashboard/templates/settings.php:1316
 msgid "Set to four columns, must be used with columns class."
 msgstr ""
 
-#: dashboard/templates/settings.php:1317
+#: dashboard/templates/settings.php:1322
 msgid "Set to five columns, must be used with columns class."
 msgstr ""
 
-#: dashboard/templates/settings.php:1323
+#: dashboard/templates/settings.php:1328
 msgid "Set to six columns, must be used with columns class."
 msgstr ""
 
-#: dashboard/templates/settings.php:1329
+#: dashboard/templates/settings.php:1334
 msgid "Review text can be justified — works better with narrow spaces or columns."
 msgstr ""
 
-#: dashboard/templates/settings.php:1335
+#: dashboard/templates/settings.php:1340
 msgid "Useful for badge and tiny themes — fill the background with a solid color that works with light or dark. Recommend using your own styling to set a specific color."
 msgstr ""
 
-#: dashboard/templates/settings.php:1341
+#: dashboard/templates/settings.php:1346
 msgid "Works well with fill — add some padding between the main element and its children."
 msgstr ""
 
-#: dashboard/templates/settings.php:1347
+#: dashboard/templates/settings.php:1352
 msgid "Review text has a bubble appearance."
 msgstr ""
 
-#: dashboard/templates/settings.php:1353
+#: dashboard/templates/settings.php:1358
 msgid "Add the tile effect to all reviews in the list."
 msgstr ""
 
-#: dashboard/templates/settings.php:1359
+#: dashboard/templates/settings.php:1364
 msgid "Add the outline effect, the same as the badge theme, to other themes."
 msgstr ""
 
-#: dashboard/templates/settings.php:1365
+#: dashboard/templates/settings.php:1370
 msgid "Useful for badge — remove the outline effect (box-shadow). Helpful if you want to use a parent element’s styling."
 msgstr ""
 
-#: dashboard/templates/settings.php:1371
+#: dashboard/templates/settings.php:1376
 msgid "Alternatively stripe the main sections with alternating backgrounds."
 msgstr ""
 
-#: dashboard/templates/settings.php:1377
+#: dashboard/templates/settings.php:1382
 msgid "Used with stripe to offer a more contrasting version of the alternating backgrounds with dark/light text."
 msgstr ""
 
-#: dashboard/templates/settings.php:1383
+#: dashboard/templates/settings.php:1388
 msgid "Space out the rating and submission dates in each review item."
 msgstr ""
 
-#: dashboard/templates/settings.php:1389
+#: dashboard/templates/settings.php:1394
 msgid "Override the default Google icon with a monochrome white version. Used for tiny badges and links."
 msgstr ""
 
-#: dashboard/templates/settings.php:1395
+#: dashboard/templates/settings.php:1400
 msgid "Override the default Google icon with a monochrome black version. Used for tiny badges and links."
 msgstr ""
 
 #. translators: 1: bookmark for parameter stars, 2: parameter name for stars, 3: bookmark for parameter stars_gray, 4: parameter name for stars_gray
-#: dashboard/templates/settings.php:1402
+#: dashboard/templates/settings.php:1407
 #, php-format
 msgid "Use HTML entities rather than SVG vector images in the overall rating stars. Alternatively, use the parameter: <a href=\"%1$s\">%2$s</a> or <a href=\"%3$s\">%4$s</a>."
 msgstr ""
 
 #. translators: 1: bookmark for parameter stars, 2: parameter name for stars, 3: bookmark for parameter stars_gray, 4: parameter name for stars_gray
-#: dashboard/templates/settings.php:1409
+#: dashboard/templates/settings.php:1414
 #, php-format
 msgid "Apply style sheet colors to SVG vector images in the overall rating stars. Alternatively, use the parameter: <a href=\"%1$s\">%2$s</a> or <a href=\"%3$s\">%4$s</a>."
 msgstr ""
 
-#: dashboard/templates/settings.php:1415
+#: dashboard/templates/settings.php:1420
 msgid "Set the star color to orange; used with plugin for versions: 1.x – 3.x."
 msgstr ""
 
-#: dashboard/templates/settings.php:1421
+#: dashboard/templates/settings.php:1426
 msgid "With a Carousel: set bullet to a square shape."
 msgstr ""
 
-#: dashboard/templates/settings.php:1427
+#: dashboard/templates/settings.php:1432
 msgid "With a Carousel: set bullet to a square shape with rounded edges."
 msgstr ""
 
-#: dashboard/templates/settings.php:1433
+#: dashboard/templates/settings.php:1438
 msgid "With a Carousel: set bullet to a diamond shape."
 msgstr ""
 
-#: dashboard/templates/settings.php:1439
+#: dashboard/templates/settings.php:1444
 msgid "This will trigger an overall link to the reviews on Google for the entire shortcode provided that no reviews are listed. This will already be applied in some instances."
 msgstr ""
 
-#: dashboard/templates/settings.php:1445
+#: dashboard/templates/settings.php:1450
 msgid "If the more text does not expand, there may be another script interfering with click events. Try using this for a more basic approach."
 msgstr ""
 
-#: dashboard/templates/settings.php:1451
+#: dashboard/templates/settings.php:1456
 msgid "Alternative to clearing all applied styles using JavaScript."
 msgstr ""
 
-#: dashboard/templates/settings.php:1462
+#: dashboard/templates/settings.php:1467
 msgid "Rating:"
 msgstr ""
 
-#: dashboard/templates/settings.php:1462
-#: dashboard/templates/settings.php:1490
+#: dashboard/templates/settings.php:1467
+#: dashboard/templates/settings.php:1495
 msgid "Review Order"
 msgstr ""
 
-#: dashboard/templates/settings.php:1466
+#: dashboard/templates/settings.php:1471
 msgid "Filter reviews"
 msgstr ""
 
 #. translators: %u: refers rating number from 1 to 5
-#: dashboard/templates/settings.php:1472
+#: dashboard/templates/settings.php:1477
 #, php-format
 msgid "%u star"
 msgid_plural "%u stars"
 msgstr[0] ""
 msgstr[1] ""
 
-#: dashboard/templates/settings.php:1502
+#: dashboard/templates/settings.php:1507
 msgid "Reviews are listed by relevance, not by date. Google no longer lets the plugin ask for a particular order, so relevance is calculated within the plugin itself."
 msgstr ""
 
-#: dashboard/templates/settings.php:1503
+#: dashboard/templates/settings.php:1508
 msgid "Reviews assigned using the HTML Import will hold Google’s own ranking, as long as the Google popup has review ordering set to the default: “Most relevant”."
 msgstr ""
 
-#: dashboard/templates/settings.php:1504
+#: dashboard/templates/settings.php:1509
 msgid "Arranging by relevance reorders every review using a combination of its age and length."
 msgstr ""
 
-#: dashboard/templates/settings.php:1508
-#: dashboard/templates/settings.php:1640
+#: dashboard/templates/settings.php:1513
+#: dashboard/templates/settings.php:1645
 msgid "Cancel"
 msgstr ""
 
-#: dashboard/templates/settings.php:1509
+#: dashboard/templates/settings.php:1514
 msgid "HTML Import"
 msgstr ""
 
-#: dashboard/templates/settings.php:1510
+#: dashboard/templates/settings.php:1515
 msgid "Arrange by relevance"
 msgstr ""
 
-#: dashboard/templates/settings.php:1516
+#: dashboard/templates/settings.php:1521
 msgid "Please note: this is the total for your current location and the total number of reviews listed at Google will not always match the number of reviews that are retrievable through its API."
 msgstr ""
 
-#: dashboard/templates/settings.php:1518
+#: dashboard/templates/settings.php:1523
 msgid "Please note: the total number of reviews listed at Google will not always match the number of reviews that are retrievable through its API."
 msgstr ""
 
-#: dashboard/templates/settings.php:1529
+#: dashboard/templates/settings.php:1534
 msgid "Recent Retrievals"
 msgstr ""
 
-#: dashboard/templates/settings.php:1530
+#: dashboard/templates/settings.php:1535
 msgid "How often new reviews are actually found, to help you judge the synchronization frequency."
 msgstr ""
 
-#: dashboard/templates/settings.php:1534
-#: index.php:3661
+#: dashboard/templates/settings.php:1539
+#: index.php:3725
 msgid "Retrieved"
 msgstr ""
 
-#: dashboard/templates/settings.php:1536
+#: dashboard/templates/settings.php:1541
 msgid "Status"
 msgstr ""
 
-#: dashboard/templates/settings.php:1537
+#: dashboard/templates/settings.php:1542
 msgid "Returned"
 msgstr ""
 
-#: dashboard/templates/settings.php:1538
-#: index.php:1115
-#: index.php:1117
+#: dashboard/templates/settings.php:1543
+#: index.php:1118
+#: index.php:1120
 msgid "New"
 msgstr ""
 
-#: dashboard/templates/settings.php:1539
+#: dashboard/templates/settings.php:1544
 msgid "Total"
 msgstr ""
 
-#: dashboard/templates/settings.php:1540
+#: dashboard/templates/settings.php:1545
 #: wp/block/index.js:43
 msgid "Source"
 msgstr ""
 
-#: dashboard/templates/settings.php:1552
+#: dashboard/templates/settings.php:1557
 msgid "Scheduled"
 msgstr ""
 
-#: dashboard/templates/settings.php:1552
+#: dashboard/templates/settings.php:1557
 msgid "Dashboard"
 msgstr ""
 
-#: dashboard/templates/settings.php:1560
+#: dashboard/templates/settings.php:1565
 msgid "Most Recent Valid Retrieved Data"
 msgstr ""
 
 #. translators: 1: URL of reviews on Google, 2: URL of Place Finder
-#: dashboard/templates/settings.php:1563
+#: dashboard/templates/settings.php:1568
 #, php-format
 msgid ""
 "This is the last successfully retrieved data from Google and will be used in the website. While your current reviews may still be visible on <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">Google</a>, they are no longer being retrieved.\n"
 "\t\tPlease check and update your <a href=\"%2$s\" class=\"components-external-link\" target=\"_blank\">Place ID</a> if you wish to regain full functionality."
 msgstr ""
 
-#: dashboard/templates/settings.php:1574
-#: dashboard/templates/settings.php:1588
-#: dashboard/templates/settings.php:1630
+#: dashboard/templates/settings.php:1579
+#: dashboard/templates/settings.php:1593
+#: dashboard/templates/settings.php:1635
 msgid "Import"
 msgstr ""
 
-#: dashboard/templates/settings.php:1575
-#: dashboard/templates/settings.php:1664
+#: dashboard/templates/settings.php:1580
+#: dashboard/templates/settings.php:1668
 msgid "Styles and Scripts"
 msgstr ""
 
-#: dashboard/templates/settings.php:1576
-#: dashboard/templates/settings.php:1687
+#: dashboard/templates/settings.php:1581
+#: dashboard/templates/settings.php:1691
 msgid "Roles"
 msgstr ""
 
-#: dashboard/templates/settings.php:1578
-#: dashboard/templates/settings.php:1698
+#: dashboard/templates/settings.php:1583
+#: dashboard/templates/settings.php:1702
 msgid "Cache"
 msgstr ""
 
-#: dashboard/templates/settings.php:1581
-#: dashboard/templates/settings.php:1707
+#: dashboard/templates/settings.php:1586
+#: dashboard/templates/settings.php:1711
 msgid "API Version Switch"
 msgstr ""
 
-#: dashboard/templates/settings.php:1583
-#: dashboard/templates/settings.php:1715
+#: dashboard/templates/settings.php:1588
+#: dashboard/templates/settings.php:1719
 msgid "Dashboard Theme"
 msgstr ""
 
-#: dashboard/templates/settings.php:1584
-#: dashboard/templates/settings.php:1736
-#: dashboard/templates/settings.php:1751
+#: dashboard/templates/settings.php:1589
+#: dashboard/templates/settings.php:1740
+#: dashboard/templates/settings.php:1755
 msgid "Reset"
 msgstr ""
 
 #. translators: 1: URL of reviews on Google, 2: URL of diagram image, 3: URL of diagram image, 4: URL of diagram image
-#: dashboard/templates/settings.php:1593
+#: dashboard/templates/settings.php:1598
 #, php-format
 msgid ""
 "\n"
@@ -3009,595 +3036,590 @@ msgid ""
 "                </div>"
 msgstr ""
 
-#: dashboard/templates/settings.php:1618
+#: dashboard/templates/settings.php:1623
 msgid "HTML from your Reviews on Google"
 msgstr ""
 
-#: dashboard/templates/settings.php:1620
+#: dashboard/templates/settings.php:1625
 msgid "Only import original"
 msgstr ""
 
-#: dashboard/templates/settings.php:1621
+#: dashboard/templates/settings.php:1626
 msgid "Only import translation"
 msgstr ""
 
-#: dashboard/templates/settings.php:1622
+#: dashboard/templates/settings.php:1627
 msgid "Import full review text"
 msgstr ""
 
-#: dashboard/templates/settings.php:1624
+#: dashboard/templates/settings.php:1629
 msgid "Import empty reviews"
 msgstr ""
 
-#: dashboard/templates/settings.php:1625
+#: dashboard/templates/settings.php:1630
 msgid "Show existing entries"
 msgstr ""
 
-#: dashboard/templates/settings.php:1626
+#: dashboard/templates/settings.php:1631
 msgid "Apply Google’s order as relevance"
 msgstr ""
 
-#: dashboard/templates/settings.php:1629
+#: dashboard/templates/settings.php:1634
 msgid "Process"
 msgstr ""
 
-#: dashboard/templates/settings.php:1631
+#: dashboard/templates/settings.php:1636
 msgid "Clear"
 msgstr ""
 
-#: dashboard/templates/settings.php:1636
+#: dashboard/templates/settings.php:1641
 msgid "Reorder every review"
 msgstr ""
 
-#: dashboard/templates/settings.php:1637
+#: dashboard/templates/settings.php:1642
 msgid "Each review is repositioned to match the order Google showed it in, including reviews already stored."
 msgstr ""
 
-#: dashboard/templates/settings.php:1638
+#: dashboard/templates/settings.php:1643
 msgid "Set the Google popup to Most relevant to apply its current relevancy."
 msgstr ""
 
-#: dashboard/templates/settings.php:1641
+#: dashboard/templates/settings.php:1646
 msgid "Continue"
 msgstr ""
 
-#: dashboard/templates/settings.php:1647
+#: dashboard/templates/settings.php:1652
 msgid "Relevance applied"
 msgstr ""
 
-#: dashboard/templates/settings.php:1651
+#: dashboard/templates/settings.php:1656
 msgid "Close"
 msgstr ""
 
-#: dashboard/templates/settings.php:1656
+#: dashboard/templates/settings.php:1661
 msgid "This section is only available when the following criteria are met:"
 msgstr ""
 
-#: dashboard/templates/settings.php:1658
+#: dashboard/templates/settings.php:1663
 msgid "Demo mode is inactive;"
 msgstr ""
 
-#: dashboard/templates/settings.php:1659
-msgid "API Key and Place ID are both set and valid;"
+#: dashboard/templates/settings.php:1664
+msgid "API Key and Place ID are both set and valid."
 msgstr ""
 
-#: dashboard/templates/settings.php:1660
-msgid "Five or more reviews retrieved from Google."
-msgstr ""
-
-#: dashboard/templates/settings.php:1665
+#: dashboard/templates/settings.php:1669
 msgid "Custom Style Sheet"
 msgstr ""
 
-#: dashboard/templates/settings.php:1666
+#: dashboard/templates/settings.php:1670
 msgid "If you prefer to manage your style sheet outside of your theme, you may add your own customized styles."
 msgstr ""
 
-#: dashboard/templates/settings.php:1670
+#: dashboard/templates/settings.php:1674
 msgid "Style Sheet"
 msgstr ""
 
-#: dashboard/templates/settings.php:1672
-#: dashboard/templates/settings.php:1678
+#: dashboard/templates/settings.php:1676
+#: dashboard/templates/settings.php:1682
 msgid "Legible"
 msgstr ""
 
-#: dashboard/templates/settings.php:1673
-#: dashboard/templates/settings.php:1679
+#: dashboard/templates/settings.php:1677
+#: dashboard/templates/settings.php:1683
 msgid "Compressed"
 msgstr ""
 
-#: dashboard/templates/settings.php:1676
+#: dashboard/templates/settings.php:1680
 msgid "JavaScript"
 msgstr ""
 
-#: dashboard/templates/settings.php:1683
-#: dashboard/templates/settings.php:1693
+#: dashboard/templates/settings.php:1687
+#: dashboard/templates/settings.php:1697
 msgid "Save"
 msgstr ""
 
 #. translators: Include the WordPress role of: Editor
-#: dashboard/templates/settings.php:1690
+#: dashboard/templates/settings.php:1694
 msgid "Allow Editors to manage reviews."
 msgstr ""
 
-#: dashboard/templates/settings.php:1699
+#: dashboard/templates/settings.php:1703
 msgid "You may wish to clear the cache and retrieve fresh data from Google."
 msgstr ""
 
-#: dashboard/templates/settings.php:1701
+#: dashboard/templates/settings.php:1705
 msgid "Clear Cache"
 msgstr ""
 
-#: dashboard/templates/settings.php:1708
+#: dashboard/templates/settings.php:1712
 msgid "You are using the original Google Places (New) API. This is being replaced with: Places (New) API over an extended period of time. You can enable Places (New) API in Google Cloud and add this as an API Key restriction. When you are ready to make the switch, please update the plugin’s settings."
 msgstr ""
 
-#: dashboard/templates/settings.php:1710
+#: dashboard/templates/settings.php:1714
 msgid "Switch to Places (New) API"
 msgstr ""
 
-#: dashboard/templates/settings.php:1718
+#: dashboard/templates/settings.php:1722
 msgid "Color scheme for this dashboard, remembered for your user account."
 msgstr ""
 
-#: dashboard/templates/settings.php:1721
+#: dashboard/templates/settings.php:1725
 msgid "System"
 msgstr ""
 
-#: dashboard/templates/settings.php:1722
+#: dashboard/templates/settings.php:1726
 msgid "Light"
 msgstr ""
 
-#: dashboard/templates/settings.php:1723
+#: dashboard/templates/settings.php:1727
 msgid "Dark"
 msgstr ""
 
-#: dashboard/templates/settings.php:1737
+#: dashboard/templates/settings.php:1741
 msgid "At times you may wish to clear all reviews, places, notifications or just start over."
 msgstr ""
 
-#: dashboard/templates/settings.php:1740
+#: dashboard/templates/settings.php:1744
 msgid "Reset administrator notifications."
 msgstr ""
 
-#: dashboard/templates/settings.php:1743
+#: dashboard/templates/settings.php:1747
 msgid "Remove places and reviews other than the current place."
 msgstr ""
 
-#: dashboard/templates/settings.php:1746
+#: dashboard/templates/settings.php:1750
 msgid "Clear the review archive."
 msgstr ""
 
-#: dashboard/templates/settings.php:1748
+#: dashboard/templates/settings.php:1752
 msgid "Yes, I confirm I wish to reset everything."
 msgstr ""
 
-#: dashboard/templates/settings.php:1761
-#: dashboard/templates/settings.php:1784
+#: dashboard/templates/settings.php:1765
+#: dashboard/templates/settings.php:1788
 msgid "Plugins by the Developer"
 msgstr ""
 
-#: dashboard/templates/settings.php:1763
-#: dashboard/templates/settings.php:1809
-#: dashboard/templates/settings.php:1812
-#: dashboard/templates/settings.php:1815
+#: dashboard/templates/settings.php:1767
+#: dashboard/templates/settings.php:1813
+#: dashboard/templates/settings.php:1816
+#: dashboard/templates/settings.php:1819
 msgid "Follow Us"
 msgstr ""
 
-#: dashboard/templates/settings.php:1764
-#: dashboard/templates/settings.php:1819
+#: dashboard/templates/settings.php:1768
+#: dashboard/templates/settings.php:1823
 msgid "Rate Us"
 msgstr ""
 
-#: dashboard/templates/settings.php:1765
-#: dashboard/templates/settings.php:1824
+#: dashboard/templates/settings.php:1769
+#: dashboard/templates/settings.php:1828
 msgid "Donate"
 msgstr ""
 
-#: dashboard/templates/settings.php:1770
+#: dashboard/templates/settings.php:1774
 msgid "This review plugin came about as a consequence of collecting a business’s opening times for a London-based web client. There was plenty of relevant data for the business offered by the Places API from Google — with data from Google Maps and Google My Business. The recent review data is available and, with some tweaks, it could be displayed anywhere in a similar style to Google’s reviews pop-up in the search results."
 msgstr ""
 
-#: dashboard/templates/settings.php:1771
+#: dashboard/templates/settings.php:1775
 msgid "To keep the reviews current, the API is called at regular intervals with new relevant reviews added to the catalog over time. The extensive Shortcode can be used in any post, or page or try the Widget to place directly into the sidebar or footer. Any Shortcode parameters will overwrite the default settings in the first tab. I have kept the style sheet minimal to allow for your customizations — as a web developer/designer, this is what I’d like to see for all plugins."
 msgstr ""
 
 #. translators: 1: plugin author’s website, 2: WordPress.org URL for reviews
-#: dashboard/templates/settings.php:1773
+#: dashboard/templates/settings.php:1777
 #, php-format
 msgid "This is my first published plugin for WordPress so I’d appreciate any positive or negative <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">feedback</a> or leave your thoughts in a <a href=\"%2$s\" class=\"components-external-link\" target=\"_blank\">review</a>. So if you have any comments or feature requests, please feel free to <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">get in touch</a> with me."
 msgstr ""
 
 #. translators: 1: author’s website, 2: author’s business name
-#: dashboard/templates/settings.php:1783
+#: dashboard/templates/settings.php:1787
 #, php-format
 msgid "Developer, <a href=\"%1$s\" class=\"components-external-link\" target=\"_blank\">%2$s</a>"
 msgstr ""
 
-#: dashboard/templates/settings.php:1789
-#: dashboard/templates/settings.php:1795
+#: dashboard/templates/settings.php:1793
+#: dashboard/templates/settings.php:1799
 msgid "More Details"
 msgstr ""
 
-#: dashboard/templates/settings.php:1790
-#: dashboard/templates/settings.php:1797
+#: dashboard/templates/settings.php:1794
+#: dashboard/templates/settings.php:1801
 msgid "Installed"
 msgstr ""
 
-#: dashboard/templates/settings.php:1805
+#: dashboard/templates/settings.php:1809
 msgid "Do you have any general support queries? Please search our forums at WordPress or make your own contribution. You can see that we are always very quick to reply!"
 msgstr ""
 
-#: dashboard/templates/settings.php:1806
+#: dashboard/templates/settings.php:1810
 msgid "View Support Forum"
 msgstr ""
 
-#: dashboard/templates/settings.php:1810
+#: dashboard/templates/settings.php:1814
 msgid "Want some easy-to-follow pro tips with examples? We will help you to make your reviews really stand out. Feature requests are welcome too."
 msgstr ""
 
-#: dashboard/templates/settings.php:1812
+#: dashboard/templates/settings.php:1816
 msgid "Follow us on X"
 msgstr ""
 
-#: dashboard/templates/settings.php:1813
+#: dashboard/templates/settings.php:1817
 msgid "Follow us on Bluesky"
 msgstr ""
 
-#: dashboard/templates/settings.php:1820
+#: dashboard/templates/settings.php:1824
 msgid "Love this plugin with as much heart as we’ve put into its code? Why not share your feedback to help others with their plugin decision."
 msgstr ""
 
-#: dashboard/templates/settings.php:1821
+#: dashboard/templates/settings.php:1825
 msgid "Add My Review"
 msgstr ""
 
-#: dashboard/templates/settings.php:1825
+#: dashboard/templates/settings.php:1829
 msgid "This plugin is actually powered by oat flat whites… We welcome any show of support the advancement of this plugin, no matter how small."
 msgstr ""
 
-#: dashboard/templates/settings.php:1826
+#: dashboard/templates/settings.php:1830
 msgid "Donate To This Plugin"
 msgstr ""
 
-#: index.php:1104
+#: index.php:1107
 msgid "Never Synchronize"
 msgstr ""
 
-#: index.php:1105
+#: index.php:1108
 msgid "Synchronize Weekly"
 msgstr ""
 
-#: index.php:1106
+#: index.php:1109
 msgid "Synchronize Daily"
 msgstr ""
 
-#: index.php:1107
+#: index.php:1110
 msgid "Synchronize Every 6 Hours"
 msgstr ""
 
-#: index.php:1108
+#: index.php:1111
 msgid "Synchronize Hourly"
 msgstr ""
 
-#: index.php:1110
+#: index.php:1113
 msgid "Relevance Descending"
 msgstr ""
 
-#: index.php:1111
-#: index.php:1113
-#: index.php:1119
-#: index.php:1121
-#: index.php:1127
-#: index.php:1129
-#: index.php:1131
-#: index.php:1133
-#: index.php:1135
-#: index.php:1137
+#: index.php:1114
+#: index.php:1116
+#: index.php:1122
+#: index.php:1124
+#: index.php:1130
+#: index.php:1132
+#: index.php:1134
+#: index.php:1136
+#: index.php:1138
+#: index.php:1140
 msgid "High"
 msgstr ""
 
-#: index.php:1111
-#: index.php:1113
-#: index.php:1119
-#: index.php:1121
-#: index.php:1127
-#: index.php:1129
-#: index.php:1131
-#: index.php:1133
-#: index.php:1135
-#: index.php:1137
+#: index.php:1114
+#: index.php:1116
+#: index.php:1122
+#: index.php:1124
+#: index.php:1130
+#: index.php:1132
+#: index.php:1134
+#: index.php:1136
+#: index.php:1138
+#: index.php:1140
 msgid "Low"
 msgstr ""
 
-#: index.php:1112
+#: index.php:1115
 msgid "Relevance Ascending"
 msgstr ""
 
-#: index.php:1114
+#: index.php:1117
 msgid "Date Descending"
 msgstr ""
 
-#: index.php:1115
-#: index.php:1117
+#: index.php:1118
+#: index.php:1120
 msgid "Old"
 msgstr ""
 
-#: index.php:1116
+#: index.php:1119
 msgid "Date Ascending"
 msgstr ""
 
-#: index.php:1118
+#: index.php:1121
 msgid "Rating Descending"
 msgstr ""
 
-#: index.php:1120
+#: index.php:1123
 msgid "Rating Ascending"
 msgstr ""
 
-#: index.php:1122
+#: index.php:1125
 msgid "Author’s Name Ascending"
 msgstr ""
 
-#: index.php:1124
+#: index.php:1127
 msgid "Author’s Name Descending"
 msgstr ""
 
-#: index.php:1126
+#: index.php:1129
 msgid "Review Word Count Ascending"
 msgstr ""
 
-#: index.php:1128
+#: index.php:1131
 msgid "Review Word Count Descending"
 msgstr ""
 
-#: index.php:1130
+#: index.php:1133
 msgid "Review Character Count Ascending"
 msgstr ""
 
-#: index.php:1132
+#: index.php:1135
 msgid "Review Character Count Descending"
 msgstr ""
 
-#: index.php:1134
+#: index.php:1137
 msgid "ID Ascending"
 msgstr ""
 
-#: index.php:1136
+#: index.php:1139
 msgid "ID Descending"
 msgstr ""
 
-#: index.php:1138
+#: index.php:1141
 msgid "Random Shuffle Static"
 msgstr ""
 
-#: index.php:1139
+#: index.php:1142
 msgid "Random Shuffle Variable"
 msgstr ""
 
-#: index.php:1142
-msgid "just now"
-msgstr ""
-
-#. translators: %u: number of hours, days, weeks, months or years and should remain untouched
-#: index.php:1144
-#, php-format
-msgid "%u hours ago"
-msgstr ""
-
 #: index.php:1145
-msgid "a day ago"
+msgid "just now"
 msgstr ""
 
 #. translators: %u: number of hours, days, weeks, months or years and should remain untouched
 #: index.php:1147
 #, php-format
-msgid "%u days ago"
+msgid "%u hours ago"
 msgstr ""
 
 #: index.php:1148
-msgid "in the last week"
-msgstr ""
-
-#: index.php:1149
-msgid "a week ago"
+msgid "a day ago"
 msgstr ""
 
 #. translators: %u: number of hours, days, weeks, months or years and should remain untouched
-#: index.php:1151
+#: index.php:1150
 #, php-format
-msgid "%u weeks ago"
+msgid "%u days ago"
+msgstr ""
+
+#: index.php:1151
+msgid "in the last week"
 msgstr ""
 
 #: index.php:1152
-msgid "a month ago"
+msgid "a week ago"
 msgstr ""
 
 #. translators: %u: number of hours, days, weeks, months or years and should remain untouched
 #: index.php:1154
 #, php-format
-msgid "%u months ago"
+msgid "%u weeks ago"
 msgstr ""
 
 #: index.php:1155
-msgid "a year ago"
+msgid "a month ago"
 msgstr ""
 
 #. translators: %u: number of hours, days, weeks, months or years and should remain untouched
 #: index.php:1157
 #, php-format
+msgid "%u months ago"
+msgstr ""
+
+#: index.php:1158
+msgid "a year ago"
+msgstr ""
+
+#. translators: %u: number of hours, days, weeks, months or years and should remain untouched
+#: index.php:1160
+#, php-format
 msgid "%u years ago"
 msgstr ""
 
-#: index.php:1408
+#: index.php:1411
 msgid "Cranberry"
 msgstr ""
 
-#: index.php:1409
+#: index.php:1412
 msgid "Coral"
 msgstr ""
 
-#: index.php:1410
+#: index.php:1413
 msgid "Pumpkin"
 msgstr ""
 
-#: index.php:1411
+#: index.php:1414
 msgid "Mustard"
 msgstr ""
 
-#: index.php:1412
+#: index.php:1415
 msgid "Forest"
 msgstr ""
 
-#: index.php:1413
+#: index.php:1416
 msgid "Turquoise"
 msgstr ""
 
-#: index.php:1414
+#: index.php:1417
 msgid "Ocean"
 msgstr ""
 
-#: index.php:1415
+#: index.php:1418
 msgid "Amethyst"
 msgstr ""
 
-#: index.php:1416
+#: index.php:1419
 msgid "Magenta"
 msgstr ""
 
-#: index.php:1417
+#: index.php:1420
 msgid "Slate"
 msgstr ""
 
-#: index.php:1418
+#: index.php:1421
 msgid "Carbon"
 msgstr ""
 
-#: index.php:1419
+#: index.php:1422
 msgid "Copper"
 msgstr ""
 
-#: index.php:1420
+#: index.php:1423
 msgid "Coffee"
 msgstr ""
 
-#: index.php:1421
+#: index.php:1424
 msgid "High Contrast"
 msgstr ""
 
 #. translators: %1$s: opening anchor tag to the settings page, %2$s: closing anchor tag
-#: index.php:3598
+#: index.php:3662
 #, php-format
 msgid "No reviews found, please check your %1$ssettings%2$s."
 msgstr ""
 
-#: index.php:3606
+#: index.php:3670
 msgid "Recent Reviews"
 msgstr ""
 
-#: index.php:3613
-#: index.php:3680
-#: wp/index.php:1183
+#: index.php:3677
+#: index.php:3744
+#: wp/index.php:1195
 msgid "Avatar"
 msgstr ""
 
-#: index.php:3635
+#: index.php:3699
 msgid "Rate Plugin"
 msgstr ""
 
-#: index.php:3635
+#: index.php:3699
 msgid "(opens in a new tab)"
 msgstr ""
 
-#: index.php:3655
+#: index.php:3719
 msgid "Sorted by relevance"
 msgstr ""
 
-#: index.php:3655
+#: index.php:3719
 msgid "ID"
 msgstr ""
 
-#: index.php:3656
+#: index.php:3720
 msgid "Submitted"
 msgstr ""
 
-#: index.php:3657
+#: index.php:3721
 msgid "Author"
 msgstr ""
 
-#: index.php:3660
+#: index.php:3724
 #: wp/block/index.js:51
 msgid "Language"
 msgstr ""
 
-#: index.php:3676
+#: index.php:3740
 msgid "Hide"
 msgstr ""
 
-#: index.php:3676
+#: index.php:3740
 msgid "Remove"
 msgstr ""
 
-#: index.php:3685
+#: index.php:3749
 msgid "Imported"
 msgstr ""
 
-#: index.php:3698
-#: wp/index.php:746
+#: index.php:3762
+#: wp/index.php:747
 msgid "No reviews found."
 msgstr ""
 
 #: wp/index.php:440
 #: wp/index.php:462
 #: wp/index.php:483
-#: wp/index.php:1037
+#: wp/index.php:1036
 msgid "Error"
 msgstr ""
 
-#: wp/index.php:656
-#: wp/index.php:957
+#: wp/index.php:657
+#: wp/index.php:956
 msgid "Powered by Google"
 msgstr ""
 
 #. translators: %s: rating value out of five, for example 4.5
-#: wp/index.php:665
-#: wp/index.php:1252
+#: wp/index.php:666
+#: wp/index.php:1269
 #, php-format
 msgid "Rated %s out of 5"
 msgstr ""
 
 #. translators: %s: the language the reviews are filtered by
-#: wp/index.php:752
+#: wp/index.php:753
 #, php-format
 msgid "No reviews found in %s."
 msgstr ""
 
-#. translators: %s: the language the reviews are filtered by
-#: wp/index.php:752
+#: wp/index.php:753
 msgid "No reviews found, offset too high or another restriction."
 msgstr ""
 
-#: wp/index.php:938
+#: wp/index.php:937
 msgid "View Reviews"
 msgstr ""
 
-#: wp/index.php:948
+#: wp/index.php:947
 msgid "Write Review"
 msgstr ""
 
 #. translators: %s refers to the name of the author with a possessive
-#: wp/index.php:1182
+#: wp/index.php:1191
 #, php-format
 msgid "%s’s Avatar"
 msgstr ""
 
-#: wp/index.php:1285
+#: wp/index.php:1304
 msgid "Reviews carousel"
 msgstr ""
 
 #. translators: %u: slide number, starting at 1
-#: wp/index.php:1290
+#: wp/index.php:1312
 #, php-format
 msgid "Go to slide %u"
 msgstr ""

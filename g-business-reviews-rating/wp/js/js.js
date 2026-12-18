@@ -42,7 +42,7 @@ function google_business_reviews_rating(e, i) {
 
 	const safari = /^((?!chrome|android).)*safari/i.test(navigator.userAgent),
 	      clear_styles = document.getElementById('stylesheet-none')?.checked ?? false,
-	      is_rtl = document.body.classList.contains('rtl'),
+	      rtl = document.body.classList.contains('rtl'),
 	      observer = new IntersectionObserver(entries => {
 		entries.forEach(entry => {
 			if (entry.isIntersecting) {
@@ -147,10 +147,10 @@ function google_business_reviews_rating(e, i) {
 
 			const stars_data = review.dataset.stars,
 			      stars_gray_data = review.dataset.starsGray,
-			      has_custom_stars = stars_data != null && stars_data.length && !/^#(?:F7B\d0\d|E7711B)$/i.test(stars_data),
-			      has_custom_gray = stars_gray_data != null && stars_gray_data.length && !/^#(?:A4A4A4|C1C1C1|C9C9C9)$/i.test(stars_gray_data);
+			      custom_stars = stars_data != null && stars_data.length && !/^#(?:F7B\d0\d|E7711B)$/i.test(stars_data),
+			      custom_gray = stars_gray_data != null && stars_gray_data.length && !/^#(?:A4A4A4|C1C1C1|C9C9C9)$/i.test(stars_gray_data);
 
-			if (star_color && (has_custom_stars || has_custom_gray)) {
+			if (star_color && (custom_stars || custom_gray)) {
 				if (star_css && (stars_gray_data == null || stars_gray_data == 'css') && !all_stars_element.querySelector('.star.gray')) {
 					all_stars_element.insertAdjacentHTML('beforeend', '<span class="temporary" style="display: none;">.</span>');
 				}
@@ -159,11 +159,11 @@ function google_business_reviews_rating(e, i) {
 					try {
 						let star_svg = atob(getComputedStyle(star).backgroundImage.replace(/^url\(["']data:image\/svg\+xml;charset=UTF-8;base64,(.+)["']\)$/, '$1'));
 
-						if (has_custom_stars) {
+						if (custom_stars) {
 							star_svg = star_svg.replace(/#(?:F7B\d0\d|E7711B)/g, stars_data);
 						}
 
-						if (has_custom_gray) {
+						if (custom_gray) {
 							star_svg = star_svg.replace(/#(?:A4A4A4|C1C1C1|C9C9C9)/g, stars_gray_data);
 						}
 
@@ -175,7 +175,8 @@ function google_business_reviews_rating(e, i) {
 		}
 
 		if (placeholders.length) {
-			const list_items = [...(review.querySelector('.listing')?.querySelectorAll('li') ?? [])];
+			const list_items = [...(review.querySelector('.listing')?.querySelectorAll('li') ?? [])],
+			      control_button = review.dataset.controls == 'button';
 
 			placeholders.forEach(placeholder => {
 				const full_text = placeholder.parentElement?.querySelector('.review-full-text');
@@ -187,8 +188,12 @@ function google_business_reviews_rating(e, i) {
 					return;
 				}
 
-				const more_link = document.createElement('a');
+				const more_link = document.createElement((control_button) ? 'button' : 'a');
 				more_link.className = 'review-more-link';
+
+				if (control_button) {
+					more_link.type = 'button';
+				}
 				more_link.innerHTML = placeholder.innerHTML;
 
 				const author_name = placeholder.closest('li')?.querySelector('.author-name')?.textContent?.trim();
@@ -199,7 +204,9 @@ function google_business_reviews_rating(e, i) {
 
 				if (review.classList.contains('js-links')) {
 					const li_index = list_items.indexOf(placeholder.closest('li'));
-					more_link.href = '#';
+					if (!control_button) {
+						more_link.href = '#';
+					}
 					more_link.addEventListener('click', event => {
 						event.preventDefault();
 						event.stopPropagation();
@@ -210,7 +217,10 @@ function google_business_reviews_rating(e, i) {
 					return;
 				}
 
-				more_link.href = `#${review.id || ''}`;
+				if (!control_button) {
+					more_link.href = `#${review.id || ''}`;
+				}
+
 				more_link.addEventListener('click', event => {
 					event.preventDefault();
 					event.stopPropagation();
@@ -281,8 +291,7 @@ function google_business_reviews_rating(e, i) {
 				});
 			}
 
-			const all_star_spans = [...all_stars_element.querySelectorAll('.star')],
-			      last_star = all_star_spans.at(-1);
+			const last_star = [...all_stars_element.querySelectorAll('.star')].at(-1);
 
 			if (last_star) {
 				last_star.addEventListener('animationend', () => {
@@ -340,7 +349,7 @@ function google_business_reviews_rating(e, i) {
 				          + 0.5 * stars_width_multiplier * (Math.round(rating + 0.49) - rating)
 				      );
 				rating_stars_element.style.width = `${rating_width}px`;
-				rating_stars_element.style.margin = (is_rtl) ? `0 0 0 ${-rating_width}px` : `0 ${-rating_width}px 0 0`;
+				rating_stars_element.style.margin = (rtl) ? `0 0 0 ${-rating_width}px` : `0 ${-rating_width}px 0 0`;
 			}
 		}
 
@@ -358,9 +367,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 	}
 
 	if (typeof i != 'number') {
-		const is_container = e.classList?.contains('google-business-reviews-rating'),
-		      is_more_link = e.classList?.contains('review-more-link'),
-		      bullet_e = (!is_container && !is_more_link) ? e.closest?.('.bullet') : null;
+		const bullet_e = (!e.classList?.contains('google-business-reviews-rating') && !e.classList?.contains('review-more-link')) ? e.closest?.('.bullet') : null;
 
 		i = (bullet_e) ? [...bullet_e.parentElement.children].indexOf(bullet_e) : null;
 	}
@@ -375,7 +382,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 		return;
 	}
 
-	const is_rtl = document.body.classList.contains('rtl'),
+	const rtl = document.body.classList.contains('rtl'),
 	      view = (e.classList.contains('carousel') && parseInt(e.dataset.view) >= 1 && parseInt(e.dataset.view) <= 50) ? parseInt(e.dataset.view) : null,
 	      iterations = (view != null && isNaN(parseInt(e.dataset.loop)) && parseInt(e.dataset.iterations) >= 1) ? parseInt(e.dataset.iterations) : null,
 	      loop_num = parseInt(e.dataset.loop),
@@ -431,7 +438,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 		});
 
 		const nav = e.querySelector('.navigation'),
-		      target_link = nav?.querySelectorAll('a')?.[new_slide - 1];
+		      target_link = nav?.querySelectorAll('a, button')?.[new_slide - 1];
 
 		if (target_link) {
 			target_link.parentElement.classList.add('current');
@@ -442,7 +449,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 				}
 
 				sibling.classList.remove('current');
-				sibling.querySelector('a')?.removeAttribute('aria-current');
+				sibling.querySelector('a, button')?.removeAttribute('aria-current');
 			});
 		}
 
@@ -489,7 +496,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 		}
 
 		if (list_width == 0 || list_height == 0) {
-			e.querySelector('.navigation')?.querySelectorAll('a').forEach(link_element => {
+			e.querySelector('.navigation')?.querySelectorAll('a, button').forEach(link_element => {
 				link_element.addEventListener('click', event => {
 					event.preventDefault();
 					event.stopPropagation();
@@ -497,8 +504,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 			});
 
 			if (e.dataset.reattempt == null || parseInt(e.dataset.reattempt) < 1) {
-				const timeout_id = setTimeout(google_business_reviews_rating_carousel, 10, e);
-				e.dataset.reattempt = timeout_id;
+				e.dataset.reattempt = setTimeout(google_business_reviews_rating_carousel, 10, e);
 			}
 			return;
 		}
@@ -527,7 +533,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 
 	const nav = e.querySelector('.navigation');
 
-	nav?.querySelectorAll('a').forEach(link_element => {
+	nav?.querySelectorAll('a, button').forEach(link_element => {
 		link_element.addEventListener('click', event => {
 			event.preventDefault();
 			event.stopPropagation();
@@ -566,7 +572,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 				const move_x = move_event.touches[0].pageX,
 				      pixel_sensitivity = 7;
 
-				if (!is_rtl && Math.ceil(move_x - click_start) > pixel_sensitivity || is_rtl && Math.ceil(click_start - move_x) > pixel_sensitivity) {
+				if (!rtl && Math.ceil(move_x - click_start) > pixel_sensitivity || rtl && Math.ceil(click_start - move_x) > pixel_sensitivity) {
 					if (!nav_element) {
 						if (current_slide > 1) {
 							google_business_reviews_rating_carousel(container, current_slide - 2);
@@ -575,12 +581,12 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 					}
 
 					if (get_bullet_index(current_bullet()) > 0) {
-						google_business_reviews_rating_carousel(current_bullet().querySelector('a'), get_bullet_index(current_bullet()) - 1);
+						google_business_reviews_rating_carousel(current_bullet().querySelector('a, button'), get_bullet_index(current_bullet()) - 1);
 					}
 					return;
 				}
 
-				if (!is_rtl && Math.ceil(click_start - move_x) > pixel_sensitivity || is_rtl && Math.ceil(move_x - click_start) > pixel_sensitivity) {
+				if (!rtl && Math.ceil(click_start - move_x) > pixel_sensitivity || rtl && Math.ceil(move_x - click_start) > pixel_sensitivity) {
 					if (!nav_element) {
 						if (current_slide < Math.ceil((first_listing?.children.length ?? 0) / current_view)) {
 							google_business_reviews_rating_carousel(container, current_slide);
@@ -591,7 +597,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 					const bullets = nav_element.querySelectorAll('.bullet');
 
 					if (get_bullet_index(current_bullet()) < bullets.length - 1) {
-						google_business_reviews_rating_carousel(current_bullet().querySelector('a'), get_bullet_index(current_bullet()) + 1);
+						google_business_reviews_rating_carousel(current_bullet().querySelector('a, button'), get_bullet_index(current_bullet()) + 1);
 					}
 				}
 			};
@@ -604,7 +610,7 @@ function google_business_reviews_rating_carousel(e, i, auto) {
 
 function google_business_reviews_rating_actions(event) {
 	const carousels = document.querySelectorAll('.google-business-reviews-rating.carousel'),
-	      is_rtl = document.body.classList.contains('rtl');
+	      rtl = document.body.classList.contains('rtl');
 
 	let active = false;
 
@@ -644,7 +650,7 @@ function google_business_reviews_rating_actions(event) {
 			      get_bullet_index = bullet_e => [...(nav?.querySelectorAll('.bullet') ?? [])].indexOf(bullet_e),
 			      current_bullet = () => nav?.querySelector('.current');
 
-			if (!is_rtl && event.key == 'ArrowLeft' || is_rtl && event.key == 'ArrowRight') {
+			if (!rtl && event.key == 'ArrowLeft' || rtl && event.key == 'ArrowRight') {
 				if (!nav) {
 					if (slide > 1) {
 						google_business_reviews_rating_carousel(carousel, slide - 2);
@@ -653,12 +659,12 @@ function google_business_reviews_rating_actions(event) {
 				}
 
 				if (get_bullet_index(current_bullet()) > 0) {
-					google_business_reviews_rating_carousel(current_bullet().querySelector('a'), get_bullet_index(current_bullet()) - 1);
+					google_business_reviews_rating_carousel(current_bullet().querySelector('a, button'), get_bullet_index(current_bullet()) - 1);
 				}
 				break;
 			}
 
-			if (!is_rtl && event.key == 'ArrowRight' || is_rtl && event.key == 'ArrowLeft') {
+			if (!rtl && event.key == 'ArrowRight' || rtl && event.key == 'ArrowLeft') {
 				if (!nav) {
 					if (slide < Math.ceil((listing_element?.children.length ?? 0) / view)) {
 						google_business_reviews_rating_carousel(carousel, slide);
@@ -669,7 +675,7 @@ function google_business_reviews_rating_actions(event) {
 				const bullets = nav.querySelectorAll('.bullet');
 
 				if (get_bullet_index(current_bullet()) < bullets.length - 1) {
-					google_business_reviews_rating_carousel(current_bullet().querySelector('a'), get_bullet_index(current_bullet()) + 1);
+					google_business_reviews_rating_carousel(current_bullet().querySelector('a, button'), get_bullet_index(current_bullet()) + 1);
 				}
 				break;
 			}

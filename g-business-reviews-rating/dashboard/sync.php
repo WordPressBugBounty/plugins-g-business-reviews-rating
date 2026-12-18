@@ -96,7 +96,7 @@ class google_business_reviews_rating_sync extends google_business_reviews_rating
 		switch ($update)
 		{
 		case 168:
-			if (!empty($last_retrieval) && isset($last_retrieval['place_id']) && $last_retrieval['place_id'] == $this->place_id && isset($last_retrieval['time']) && ((defined('DISABLE_WP_CRON') && DISABLE_WP_CRON && (time() - $last_retrieval['time']) < 14514900 * $modifier) || ((!defined('DISABLE_WP_CRON') || defined('DISABLE_WP_CRON') && !DISABLE_WP_CRON) && (time() - $last_retrieval['time']) < 14514300 * $modifier)))
+			if (!empty($last_retrieval) && isset($last_retrieval['place_id']) && $last_retrieval['place_id'] == $this->place_id && isset($last_retrieval['time']) && ((defined('DISABLE_WP_CRON') && DISABLE_WP_CRON && (time() - $last_retrieval['time']) < (WEEK_IN_SECONDS - 5 * MINUTE_IN_SECONDS) * $modifier) || ((!defined('DISABLE_WP_CRON') || defined('DISABLE_WP_CRON') && !DISABLE_WP_CRON) && (time() - $last_retrieval['time']) < (WEEK_IN_SECONDS - DAY_IN_SECONDS) * $modifier)))
 			{
 				return FALSE;
 			}
@@ -574,6 +574,30 @@ class google_business_reviews_rating_sync extends google_business_reviews_rating
 			}
 
 			$this->result = $data_array;
+
+			/* Google refuses legacy outright, so there is nothing to preserve by staying on it */
+
+			if ($this->api_version == NULL && isset($data_array['status']) && is_string($data_array['status']) && preg_match('/^REQUEST[\s_-]?DENIED$/i', $data_array['status'])
+				&& isset($data_array['error_message']) && is_string($data_array['error_message']) && preg_match('/legacy\s+API/i', $data_array['error_message']))
+			{
+				$notifications = $this->get_array_option('notifications');
+				$notifications['api_switch'] = time();
+				$this->api_version = 1;
+				$this->update_option('notifications', $notifications, 'no');
+				$this->update_option('api_version', $this->api_version, 'no');
+				self::set_api_history();
+				delete_transient(self::OPTION_PREFIX . 'reviews_shuffled');
+				wp_cache_delete('structured_data', self::OPTION_PREFIX);
+				wp_cache_delete('result', self::OPTION_PREFIX);
+				wp_cache_delete('result_valid', self::OPTION_PREFIX);
+				wp_cache_delete('reviews_shuffled', self::OPTION_PREFIX);
+				wp_cache_delete('reviews', self::OPTION_PREFIX);
+				$this->data = [];
+				$this->result = [];
+
+				return $this->retrieve_data($format, TRUE);
+			}
+
 			$this->places = $this->get_array_option('places');
 
 			if (is_null($retrieval))
@@ -693,7 +717,7 @@ class google_business_reviews_rating_sync extends google_business_reviews_rating
 
 			if (!is_numeric($place_set_key))
 			{
-				$place_set_key = count($this->places);
+				$place_set_key = (!empty($this->places)) ? max(array_keys($this->places)) + 1 : 0;
 			}
 
 			if (in_array('name', $fields) && array_key_exists($place_set_key, $this->places) && ($this->api_version != NULL && intval($this->api_version) >= 1 && (!isset($this->result['displayName']) || isset($this->result['displayName']) && ($this->result['displayName'] == NULL || !isset($this->result['displayName']['text']) || isset($this->result['displayName']['text']) && $this->result['displayName']['text'] == NULL)) || $this->api_version == NULL && (!isset($this->result['result']['name']) || isset($this->result['result']['name']) && $this->result['result']['name'] == NULL)))

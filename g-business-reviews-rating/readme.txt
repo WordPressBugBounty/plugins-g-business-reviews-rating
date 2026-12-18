@@ -6,8 +6,8 @@ Contributors: designextreme
 Donate link: https://paypal.me/designextreme
 Tags: google reviews, google rating, google my business, gmb reviews, structured data
 Requires at least: 5.3
-Tested up to: 7.1
-Stable tag: 6.1
+Tested up to: 7.2
+Stable tag: 6.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -256,6 +256,22 @@ There’s a comprehensive list in the Shortcodes section in Dashboard→Settings
 10. Dashboard view of advanced import with 9 new reviews
 
 == Changelog ==
+
+= 6.2 =
+
+* Added multiple places to the place_id parameter; reviews spliced evenly between them
+* Added a controls value to link_disable, using buttons for the More link and navigation
+* Added an automatic switch to Places API (New) when Google refuses the legacy API
+* Added a notice when Google returns no reviews, which is usually a billing issue
+* Fixed error messages never appearing with Places API (New)
+* Fixed the weekly synchronization frequency never retrieving reviews
+* Fixed reviews with an invalid date showing 1970
+* Fixed a PHP warning when Google returns no reviews
+* Fixed places being overwritten or their references changing when another place was added or removed
+* Fixed deprecation notices on PHP 8.5 and the Settings page without a theme
+* Fixed Structured Data ignoring the aggregate rating and the selected business type (Thanks to @3punkt5)
+* Updated HTML Import for Google’s current review listing, storing review references and avatars
+* Improved access to the Import section, no longer requiring five retrieved reviews
 
 = 6.1 =
 
@@ -1128,9 +1144,9 @@ There’s a comprehensive list in the Shortcodes section in Dashboard→Settings
 
 == Upgrade Notice ==
 
-= 6.0 =
+= 6.2 =
 
-A major release: Google’s Places (New) API, a block for the editor, a dashboard color scheme and a rebuilt internal structure. PHP 7.4 or later is now required. Your settings, retrieved reviews and widgets carry over untouched.
+When Google refuses the legacy API, this plugin now switches to Places API (New) for you. Google only returns reviews to a project with billing enabled.
 
 == Getting started with Google API ==
 

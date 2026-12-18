@@ -9,7 +9,7 @@ class google_business_reviews_rating
 {
 	const OPTION_PREFIX = 'google_business_reviews_rating_',
 		PLUGIN_ALIAS = 'google_business_reviews_rating',
-		VERSION = '6.1';
+		VERSION = '6.2';
 	protected
 		bool $settings_updated = FALSE,
 		$show_reviews = FALSE,
@@ -411,24 +411,27 @@ class google_business_reviews_rating
 
 		$places = (!empty($this->places)) ? $this->places : $this->get_array_option('places');
 		$known = [];
+
+		foreach ($places as $i => $a)
+		{
+			if (is_array($a) && isset($a['place_id']) && is_string($a['place_id']) && !in_array($a['place_id'], $known, TRUE))
+			{
+				$known[$i + 1] = $a['place_id'];
+			}
+		}
+
+		/* numbered to match the P references beside each Place, so the default is only appended when absent */
+
 		$default_place_id = $this->get_option('place_id', NULL);
 
-		if (is_string($default_place_id) && $default_place_id != NULL)
+		if (is_string($default_place_id) && $default_place_id != NULL && !in_array($default_place_id, $known, TRUE))
 		{
 			$known[] = $default_place_id;
 		}
 
-		foreach ($places as $a)
-		{
-			if (is_array($a) && isset($a['place_id']) && is_string($a['place_id']) && !in_array($a['place_id'], $known, TRUE))
-			{
-				$known[] = $a['place_id'];
-			}
-		}
-
 		if (preg_match('/^(?:all|any|\*)$/i', trim($place_identifier)))
 		{
-			return $known;
+			return array_values($known);
 		}
 
 		$ret = [];
@@ -439,11 +442,11 @@ class google_business_reviews_rating
 
 			if (preg_match('/^(?:p(?:lace)?(?:[_-]?id)?)?[_-]?(\d+)$/i', $reference, $m))
 			{
-				$index = intval($m[1]) - 1;
+				$number = intval($m[1]);
 
-				if (isset($known[$index]) && !in_array($known[$index], $ret, TRUE))
+				if (isset($known[$number]) && !in_array($known[$number], $ret, TRUE))
 				{
-					$ret[] = $known[$index];
+					$ret[] = $known[$number];
 				}
 
 				continue;
@@ -1457,9 +1460,9 @@ class google_business_reviews_rating
 			case 'api_key':
 			case 'restriction':
 			case 'restrictions':
-				return (!empty($this->data) && isset($this->data['error']) && is_string($error_status) && preg_match('/^REQUEST_DENIED$/i', $error_status) && is_string($error_message) && preg_match('/referr?er\s+restrictions?/i', $error_message));
+				return (!empty($this->data) && isset($this->data['error']) && is_string($error_status) && preg_match('/^(?:(?:REQUEST|PERMISSION)[\s_-]?DENIED|UNAUTHENTICATED)$/i', $error_status) && is_string($error_message) && preg_match('/referr?er\s+restrictions?/i', $error_message));
 			case 'billing':
-				return (!empty($this->data) && isset($this->data['error']) && is_string($error_status) && preg_match('/^REQUEST_DENIED$/i', $error_status) && is_string($error_message) && preg_match('/billing/i', $error_message));
+				return (!empty($this->data) && isset($this->data['error']) && is_string($error_status) && preg_match('/^(?:(?:REQUEST|PERMISSION)[\s_-]?DENIED|UNAUTHENTICATED)$/i', $error_status) && is_string($error_message) && preg_match('/billing/i', $error_message));
 			default:
 				break;
 			}
@@ -1467,7 +1470,7 @@ class google_business_reviews_rating
 			return (!empty($this->data) && isset($this->data['id']) && $this->data['id'] != NULL && ($error_code == NULL || is_numeric($error_code) && $error_code >= 200 && $error_code < 300));
 		default:
 			$error_status = (isset($this->data['status']) && is_string($this->data['status']) && preg_match('/^[A-Z_]+$/i', $this->data['status'])) ? $this->data['status'] : NULL;
-			$error_message = (isset($this->data['error_message']) && is_string($this->data['error_message']) && preg_match('/^[A-Z_]+$/i', $this->data['error_message'])) ? $this->data['error_message'] : NULL;
+			$error_message = (isset($this->data['error_message']) && is_string($this->data['error_message'])) ? $this->data['error_message'] : NULL;
 
 			switch ($check)
 			{
@@ -1525,15 +1528,14 @@ class google_business_reviews_rating
 
 		$schema = [
 			'@context'    => 'http://schema.org',
-			'@type'       => 'LocalBusiness',
+			'@type'       => ($business_type != NULL) ? $business_type : 'LocalBusiness',
 			'name'        => ($name != NULL) ? $name : FALSE,
 			'address'     => ($address != NULL) ? $address : FALSE,
 			'image'       => ($logo != NULL) ? $logo : FALSE,
 			'url'         => get_site_url(),
 			'telephone'   => ($telephone != NULL) ? $telephone : FALSE,
-			'additionalType' => ($business_type != NULL) ? $business_type : FALSE,
 			'priceRange'  => ($price_range != NULL) ? $price_range : FALSE,
-			'AggregateRating' => [
+			'aggregateRating' => [
 				'@type'        => 'AggregateRating',
 				'itemReviewed' => ($name != NULL) ? $name : FALSE,
 				'bestRating'   => 5,
@@ -2173,7 +2175,7 @@ wp_cache_delete('structured_data', self::OPTION_PREFIX);
 		$relevance = ($retrieval_sort_current != $retrieval_sort && $retrieval_sort_current == 'newest' && count($this->reviews) >= 5) ? 5 : 1;
 		$count = 1;
 		$checked_keys = [];
-		$reviews = ($this->api_version != NULL && $this->api_version >= 1) ? $this->data['reviews'] : (isset($this->data['result']['reviews']) ? $this->data['result']['reviews'] : []);
+		$reviews = ($this->api_version != NULL && $this->api_version >= 1) ? ((isset($this->data['reviews']) && is_array($this->data['reviews'])) ? $this->data['reviews'] : []) : (isset($this->data['result']['reviews']) ? $this->data['result']['reviews'] : []);
 
 		$this->reviews = array_filter($this->reviews,
 			function ($v, $k)
@@ -2207,9 +2209,11 @@ wp_cache_delete('structured_data', self::OPTION_PREFIX);
 
 					foreach (array_keys($this->reviews) as $key_temp)
 					{
-						if (isset($this->reviews[$key_temp]['reference']) && $this->reviews[$key_temp]['reference'] != NULL)
+						if (isset($this->reviews[$key_temp]['reference']) && is_string($this->reviews[$key_temp]['reference']) && $this->reviews[$key_temp]['reference'] != NULL && isset($review['name']) && is_string($review['name']))
 						{
-							if ($this->reviews[$key_temp]['reference'] != $review['name'])
+							/* the import stores a bare review id, the API a full resource name */
+
+							if (preg_replace('/^.*\//', '', $this->reviews[$key_temp]['reference']) != preg_replace('/^.*\//', '', $review['name']))
 							{
 								continue;
 							}
@@ -2470,12 +2474,16 @@ wp_cache_delete('structured_data', self::OPTION_PREFIX);
 		$google_image_regex = '#^https?://(?:\w+\.)?(?:gstatic|google(?:usercontent)?)?\.\w+/.+$#i';
 		$ret = [0 => NULL, 1 => NULL];
 
-		if (!is_array($data) || is_numeric($this->api_version) && (!isset($data['authorAttribution']['photoUri']) || !is_string($data['authorAttribution']['photoUri']) || !preg_match($google_image_regex, $data['authorAttribution']['photoUri'])) || !is_numeric($this->api_version) && (!isset($data['profile_photo_url']) || !is_string($data['profile_photo_url']) || !preg_match($google_image_regex, $data['profile_photo_url'])))
+		/* the import carries profile_photo_url whatever the API version */
+
+		$photo_url = (isset($data['authorAttribution']['photoUri']) && is_string($data['authorAttribution']['photoUri'])) ? $data['authorAttribution']['photoUri'] : ((isset($data['profile_photo_url']) && is_string($data['profile_photo_url'])) ? $data['profile_photo_url'] : NULL);
+
+		if ($photo_url == NULL || !preg_match($google_image_regex, $photo_url))
 		{
 			return $ret;
 		}
 
-		$ret[0] = $photo_url = (is_numeric($this->api_version)) ? $data['authorAttribution']['photoUri'] : $data['profile_photo_url'];
+		$ret[0] = $photo_url;
 
 		if (!$this->get_option('local_images', FALSE))
 		{
@@ -3142,6 +3150,62 @@ wp_cache_delete('structured_data', self::OPTION_PREFIX);
 			$count++;
 		}
 		
+		if (is_array($place_id) && count($place_id) > 1 && ($this->review_sort_option == NULL || $this->review_sort_option == 'relevance_asc'))
+		{
+			$grouped = [];
+
+			foreach ($this->reviews_filtered as $key => $a)
+			{
+				$grouped[$a['place_id']][] = $key;
+			}
+
+			$ranked = [];
+
+			foreach (array_merge([$this->get_option('place_id', NULL)], $place_id) as $place)
+			{
+				if (!is_string($place) || !isset($grouped[$place]) || in_array($place, $ranked, TRUE))
+				{
+					continue;
+				}
+
+				$ranked[] = $place;
+			}
+
+			$leading = [];
+			$spliced = [];
+
+			foreach ($ranked as $rank => $place)
+			{
+				foreach ($grouped[$place] as $position => $key)
+				{
+					if ($position == 0)
+					{
+						$leading[] = $key;
+						continue;
+					}
+
+					$spliced[] = [($position + 0.5) / count($grouped[$place]), $rank, $key];
+				}
+			}
+
+			/* equal fractions fall back to place order, since usort is only stable from PHP 8.0 */
+
+			usort($spliced, function ($a, $b)
+				{
+					return ($a[0] == $b[0]) ? $a[1] - $b[1] : (($a[0] < $b[0]) ? -1 : 1);
+				}
+			);
+
+			$ordered = [];
+
+			foreach (array_merge($leading, array_column($spliced, 2)) as $key)
+			{
+				$ordered[$key] = $this->reviews_filtered[$key];
+			}
+
+			$this->reviews_filtered = $ordered;
+		}
+
 		if ($this->review_sort_option != NULL)
 		{
 			if ($this->review_sort_option == 'shuffle')
@@ -3593,9 +3657,9 @@ wp_cache_delete('structured_data', self::OPTION_PREFIX);
 				}
 
 				$html = '<div id="latest-google-my-business-reviews" class="activity-block table-view-list">
-<p class="none">'
+<p class="none">';
 				/* translators: %1$s: opening anchor tag to the settings page, %2$s: closing anchor tag */
-				. sprintf(esc_html__('No reviews found, please check your %1$ssettings%2$s.', 'g-business-reviews-rating'), '<a href="' . esc_url(admin_url('options-general.php?page=google_business_reviews_rating_settings')) . '">', '</a>') . '</p>
+				$html .= sprintf(esc_html__('No reviews found, please check your %1$ssettings%2$s.', 'g-business-reviews-rating'), '<a href="' . esc_url(admin_url('options-general.php?page=google_business_reviews_rating_settings')) . '">', '</a>') . '</p>
 </div>';
 				return $html;
 			}
@@ -3949,7 +4013,12 @@ wp_cache_delete('structured_data', self::OPTION_PREFIX);
 			}
 
 			unset($this->places[$i]);
-			sort($this->places);
+
+			if (count($this->places) <= 1)
+			{
+				$this->places = array_values($this->places);
+			}
+
 			$this->update_option('places', $this->places, 'yes');
 
 			return TRUE;

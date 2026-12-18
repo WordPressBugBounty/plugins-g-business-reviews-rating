@@ -1787,11 +1787,11 @@ const google_business_reviews_rating_admin = popstate => {
 						jQuery('.zMjRQd', html_review_element).remove();
 					}
 
-					jQuery('.Vpc5Fe, .PskQHd, .X8zlde, .d4r55, .DHIhE, .faBUBf', html_review_element).add(jQuery('div', html_review_element).eq(0).children('a').eq(0)).children('i, [class*="material-icons"], [class*="material-symbols"], [class*="google-symbols"]').remove();
+					jQuery('.Vpc5Fe, .PskQHd, .X8zlde, .d4r55, .DHIhE, .faBUBf, .rhtdWc', html_review_element).add(jQuery('div', html_review_element).eq(0).children('a').eq(0)).children('i, [class*="material-icons"], [class*="material-symbols"], [class*="google-symbols"]').remove();
 
 					translated = false;
 					base_language = true;
-					text = (jQuery('.JHMJmf', html_review_element) && jQuery('.gyKkFe', html_review_element) && (jQuery('[jsname="PBWx0c"]', html_review_element).length || jQuery('.gyKkFe.Fv38Af', html_review_element).length)) ? (jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element)).length ? ((jQuery('.fjB0Xb', jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element))).length) ? jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element)).clone().children().remove().end().html() : jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element)).html()) : (jQuery('[jsname="PBWx0c"]', html_review_element).length ? ((jQuery('.fjB0Xb', '[jsname="PBWx0c"]', html_review_element).length) ? jQuery('[jsname="PBWx0c"]').clone().children().remove().end().html() : jQuery('[jsname="PBWx0c"]', html_review_element).html()) : jQuery('.gyKkFe.Fv38Af', html_review_element).html())) : jQuery(html_review_element).hasClass('Svr5cf') ? jQuery('.OlkcBc', html_review_element).length > 1 && jQuery('span', jQuery('.OlkcBc', html_review_element).eq(1)).length && jQuery('span', jQuery('.OlkcBc', html_review_element).eq(1)).text().length ? jQuery('.K7oBsc', jQuery('.OlkcBc', html_review_element).eq(1)).eq(0).text() : jQuery('.K7oBsc', html_review_element).length && jQuery('span', jQuery('.K7oBsc', html_review_element)).length && jQuery('span', jQuery('.K7oBsc', html_review_element)).text().length ? jQuery('span', jQuery('.K7oBsc', html_review_element)).text() : null : jQuery('.Jtu6Td', html_review_element).length && jQuery('.Jtu6Td > span > span', html_review_element).length ? jQuery('.Jtu6Td', html_review_element).eq(0).find('.review-full-text').eq(0).length && jQuery('.Jtu6Td', html_review_element).eq(0).find('.review-full-text').text().length ? jQuery('.Jtu6Td', html_review_element).eq(0).find('.review-full-text').eq(0).html() : jQuery('.Jtu6Td', html_review_element).children('span').eq(0).children('span').eq(0).html() : jQuery('.review-full-text', html_review_element).length && typeof jQuery('div', html_review_element).eq(0).children('div').eq(2).find('.review-full-text').eq(0).html() == 'string' ? jQuery('div', html_review_element).eq(0).children('div').eq(2).find('.review-full-text').eq(0).html() : typeof jQuery('div', html_review_element).eq(0).children('div').eq(2).children('div').eq(1).children('span').eq(0).html() == 'string' ? jQuery('div', html_review_element).eq(0).children('div').eq(2).children('div').eq(1).children('span').eq(0).html() : typeof jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(1).children('span').eq(0).html() == 'string' ? jQuery('.review-full-text', html_review_element).length ? jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(1).find('.review-full-text').eq(0).html() : jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(1).children('span').eq(0).html() : ((jQuery('.OA1nbd', html_review_element).length) ? ((jQuery('.OA1nbd', html_review_element).length >= 2) ? jQuery('.OA1nbd', html_review_element).eq(1).text() + ((jQuery('.UEEEAc', html_review_element).eq(0).length) ? ' (' + jQuery('.UEEEAc', html_review_element).eq(0).text() + ') ' : ' ') + jQuery('.OA1nbd', html_review_element).eq(0).text() : jQuery('.OA1nbd', html_review_element).eq(0).text()) : ((jQuery('.MyEned', html_review_element).eq(0).length) ? ((jQuery('.MyEned', html_review_element).eq(0).children('span').eq(0).length && jQuery('.MyEned', html_review_element).eq(0).children('span').eq(0).html().length) ? jQuery('.MyEned', html_review_element).eq(0).children('span').eq(0).html() : jQuery('.MyEned', html_review_element).eq(0).html()) : null));
+					text = (jQuery('.JHMJmf', html_review_element) && jQuery('.gyKkFe', html_review_element) && (jQuery('[jsname="PBWx0c"]', html_review_element).length || jQuery('.gyKkFe.Fv38Af', html_review_element).length)) ? (jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element)).length ? ((jQuery('.fjB0Xb', jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element))).length) ? jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element)).clone().children().remove().end().html() : jQuery('[jsname="PBWx0c"]', jQuery('.gyKkFe', html_review_element)).html()) : (jQuery('[jsname="PBWx0c"]', html_review_element).length ? ((jQuery('.fjB0Xb', '[jsname="PBWx0c"]', html_review_element).length) ? jQuery('[jsname="PBWx0c"]').clone().children().remove().end().html() : jQuery('[jsname="PBWx0c"]', html_review_element).html()) : jQuery('.gyKkFe.Fv38Af', html_review_element).html())) : jQuery(html_review_element).hasClass('Svr5cf') ? jQuery('.OlkcBc', html_review_element).length > 1 && jQuery('span', jQuery('.OlkcBc', html_review_element).eq(1)).length && jQuery('span', jQuery('.OlkcBc', html_review_element).eq(1)).text().length ? jQuery('.K7oBsc', jQuery('.OlkcBc', html_review_element).eq(1)).eq(0).text() : jQuery('.K7oBsc', html_review_element).length && jQuery('span', jQuery('.K7oBsc', html_review_element)).length && jQuery('span', jQuery('.K7oBsc', html_review_element)).text().length ? jQuery('span', jQuery('.K7oBsc', html_review_element)).text() : null : jQuery('.Jtu6Td', html_review_element).length && jQuery('.Jtu6Td > span > span', html_review_element).length ? jQuery('.Jtu6Td', html_review_element).eq(0).find('.review-full-text').eq(0).length && jQuery('.Jtu6Td', html_review_element).eq(0).find('.review-full-text').text().length ? jQuery('.Jtu6Td', html_review_element).eq(0).find('.review-full-text').eq(0).html() : jQuery('.Jtu6Td', html_review_element).children('span').eq(0).children('span').eq(0).html() : jQuery('.review-full-text', html_review_element).length && typeof jQuery('div', html_review_element).eq(0).children('div').eq(2).find('.review-full-text').eq(0).html() == 'string' ? jQuery('div', html_review_element).eq(0).children('div').eq(2).find('.review-full-text').eq(0).html() : typeof jQuery('div', html_review_element).eq(0).children('div').eq(2).children('div').eq(1).children('span').eq(0).html() == 'string' ? jQuery('div', html_review_element).eq(0).children('div').eq(2).children('div').eq(1).children('span').eq(0).html() : typeof jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(1).children('span').eq(0).html() == 'string' ? jQuery('.review-full-text', html_review_element).length ? jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(1).find('.review-full-text').eq(0).html() : jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(1).children('span').eq(0).html() : ((jQuery('.OA1nbd', html_review_element).length) ? ((jQuery('.OA1nbd', html_review_element).length >= 2) ? jQuery('.OA1nbd', html_review_element).eq(1).text() + ((jQuery('.UEEEAc', html_review_element).eq(0).length) ? ' (' + jQuery('.UEEEAc', html_review_element).eq(0).text() + ') ' : ' ') + jQuery('.OA1nbd', html_review_element).eq(0).text() : jQuery('.OA1nbd', html_review_element).eq(0).text()) : ((jQuery('.MyEned', html_review_element).eq(0).length) ? ((jQuery('.MyEned', html_review_element).eq(0).children('span').eq(0).length && jQuery('.MyEned', html_review_element).eq(0).children('span').eq(0).html().length) ? jQuery('.MyEned', html_review_element).eq(0).children('span').eq(0).html() : jQuery('.MyEned', html_review_element).eq(0).html()) : ((jQuery('.d83Iyc', html_review_element).eq(0).length) ? ((jQuery('.gbdaZe .d83Iyc', html_review_element).eq(0).length) ? jQuery('.gbdaZe .d83Iyc', html_review_element).eq(0).html() : jQuery('.d83Iyc', html_review_element).eq(0).html()) : null)));
 					more_button = (jQuery('.OA1nbd', html_review_element) && (jQuery('button', jQuery('.OA1nbd', html_review_element)).length > 0 || jQuery('[role="button"]', jQuery('.OA1nbd', html_review_element)).length > 0));
 
 					switch (import_type) {
@@ -2007,7 +2007,25 @@ const google_business_reviews_rating_admin = popstate => {
 						});
 						return;
 					}
-					
+
+					if (jQuery('.rhtdWc', html_review_element).eq(0).length && typeof jQuery('.rhtdWc', html_review_element).eq(0).text() == 'string') {
+						reviews.push({
+							author_name: (jQuery('.rhtdWc', html_review_element).eq(0).text().length) ? jQuery('.rhtdWc', html_review_element).eq(0).text() : null,
+							author_url: (jQuery('.yC3ZMb', html_review_element).eq(0).length && typeof jQuery('.yC3ZMb', html_review_element).eq(0).attr('href') == 'string') ? jQuery('.yC3ZMb', html_review_element).eq(0).attr('href').replace(/[?&]hl=[0-9a-z-]*/i, '') : null,
+							profile_photo_url: (jQuery('.QNewyd', html_review_element).eq(0).length && typeof jQuery('.QNewyd', html_review_element).eq(0).attr('style') == 'string' && jQuery('.QNewyd', html_review_element).eq(0).attr('style').match(/url\(\s*(?:&quot;|["'])?(https?:\/\/.+?)(?:&quot;|["']|\)|\s)/i) != null) ? jQuery('.QNewyd', html_review_element).eq(0).attr('style').match(/url\(\s*(?:&quot;|["'])?(https?:\/\/.+?)(?:&quot;|["']|\)|\s)/i)[1].replace(/=s(?:40|64)/, '=s128') : null,
+							rating: (jQuery('.k0Ysuc', html_review_element).eq(0).find('.h3PQJ svg path[fill="#fabb05"]').length >= 1 && jQuery('.k0Ysuc', html_review_element).eq(0).find('.h3PQJ svg path[fill="#fabb05"]').length <= 5) ? jQuery('.k0Ysuc', html_review_element).eq(0).find('.h3PQJ svg path[fill="#fabb05"]').length : null,
+							relative_time_description: (jQuery('.y3Ibjb', html_review_element).eq(0).length && typeof jQuery('.y3Ibjb', html_review_element).eq(0).text() == 'string' && jQuery('.y3Ibjb', html_review_element).eq(0).text().replace(/^[\s,.·-]+|[\s,.·-]$/gi, '').length) ? jQuery('.y3Ibjb', html_review_element).eq(0).text().replace(edited_regex, '').replace(/^[\s,.·-]+|[\s,.·-]$/gi, '') : null,
+							text: text,
+							more: more_button,
+							translated: translated,
+							language: (text != null && jQuery('.yC3ZMb', html_review_element).eq(0).length && typeof jQuery('.yC3ZMb', html_review_element).eq(0).attr('href') == 'string' && jQuery('.yC3ZMb', html_review_element).eq(0).attr('href').match(/^.+hl=[a-z]{2}.*$/i) != null) ? jQuery('.yC3ZMb', html_review_element).eq(0).attr('href').replace(/^.+hl=([a-z]{2}).*$/i, '$1').toLowerCase() : null,
+							base_language: base_language,
+							time: null,
+							reference: (typeof jQuery(html_review_element).attr('data-id') == 'string' && jQuery(html_review_element).attr('data-id').match(/^[\w-]{10,200}$/) != null) ? jQuery(html_review_element).attr('data-id') : ((jQuery('[data-review-id]', html_review_element).eq(0).length && typeof jQuery('[data-review-id]', html_review_element).eq(0).attr('data-review-id') == 'string' && jQuery('[data-review-id]', html_review_element).eq(0).attr('data-review-id').match(/^[\w-]{10,200}$/) != null) ? jQuery('[data-review-id]', html_review_element).eq(0).attr('data-review-id') : null)
+						});
+						return;
+					}
+
 					if (jQuery(html_review_element).hasClass('WMbnJf')) {
 						if (jQuery('div', html_review_element).eq(0).children('div').eq(3).children('div').eq(0).children('.lTi8oc').children('span[aria-label]').eq(0).length) {
 							var author_name = (typeof jQuery('div', html_review_element).eq(0).find('a').eq(0).text() == 'string') ? jQuery('div', html_review_element).eq(0).find('a').eq(0).text() : null;
@@ -3802,7 +3820,7 @@ jQuery(window).on('keydown', event => {
 	}
 	
 	if (jQuery('.button-primary').is(':visible') && (event.ctrlKey || event.metaKey)) {
-		if (String.fromCharCode(event.which).toLowerCase() == 's') {
+		if (event.key.toLowerCase() == 's') {
 			event.preventDefault();
 			jQuery('.button-primary:visible').eq(0).trigger('click');
 			return false;
@@ -3810,15 +3828,15 @@ jQuery(window).on('keydown', event => {
 	}
 
 	if (document.activeElement.classList.contains('nav-tab-active')) {
-		if ((event || window.event).keyCode != 37 && (event || window.event).keyCode != 39) {
+		if (event.key != 'ArrowLeft' && event.key != 'ArrowRight') {
 			return;
 		}
 
-		if ((event || window.event).keyCode == 37 && document.activeElement.previousElementSibling == null || (event || window.event).keyCode == 39 && document.activeElement.nextElementSibling == null) {
+		if (event.key == 'ArrowLeft' && document.activeElement.previousElementSibling == null || event.key == 'ArrowRight' && document.activeElement.nextElementSibling == null) {
 			return;
 		}
-		
-		if ((event || window.event).keyCode == 37) {
+
+		if (event.key == 'ArrowLeft') {
 			google_business_reviews_rating_tab(document.activeElement.previousElementSibling);
 			jQuery(document.activeElement.previousElementSibling).trigger('focus');
 			return;
@@ -3853,10 +3871,9 @@ jQuery(document).on('widget-added', () => {
 
 const google_business_reviews_rating_dialog_dismiss = event => {
 	const dialog = event.currentTarget,
-		rect = dialog.getBoundingClientRect(),
-		inside = (event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom);
+		rect = dialog.getBoundingClientRect();
 
-	if (event.target != dialog || inside) {
+	if (event.target != dialog || event.clientX >= rect.left && event.clientX <= rect.right && event.clientY >= rect.top && event.clientY <= rect.bottom) {
 		return;
 	}
 

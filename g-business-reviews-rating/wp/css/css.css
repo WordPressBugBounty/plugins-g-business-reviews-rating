@@ -214,7 +214,7 @@
 .gmbrr .author-name a,
 .gmbrr.bubble.fill.turquoise .listing .text,
 .gmbrr.bubble.mustard .listing .text,
-.gmbrr.carousel.bullet-symbol.contrast .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.contrast .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.contrast .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.contrast .navigation .bullet.current a:hover,
 .gmbrr.contrast .rating,
@@ -703,7 +703,7 @@
 .gmbrr.carousel.bullet-diamond .navigation .bullet + .bullet {
 	margin-inline: 1rem 0;
 }
-.gmbrr.carousel .navigation .bullet a {
+.gmbrr.carousel .navigation .bullet :is(a, button) {
 	line-height: 1.2rem;
 	font-size: 2rem;
 	display: inline-block;
@@ -718,20 +718,20 @@
 	vertical-align: middle;
 	overflow: hidden;
 }
-.gmbrr.carousel.bullet-solid .navigation .bullet a,
-.gmbrr.dark.carousel.bullet-solid .navigation .bullet a {
+.gmbrr.carousel.bullet-solid .navigation .bullet :is(a, button),
+.gmbrr.dark.carousel.bullet-solid .navigation .bullet :is(a, button) {
 	box-shadow: 0 0 0 0.8rem #bfbfbf66 inset;
 }
-.gmbrr.carousel .navigation .bullet a:hover,
-.gmbrr.carousel .navigation .bullet a:focus-visible {
+.gmbrr.carousel .navigation .bullet :is(a, button):hover,
+.gmbrr.carousel .navigation .bullet :is(a, button):focus-visible {
 	box-shadow: 0 0 0 0.8rem #6e6e6eb3 inset;
 }
-.gmbrr.dark.carousel .navigation .bullet a:hover,
-.gmbrr.dark.carousel .navigation .bullet a:focus-visible {
+.gmbrr.dark.carousel .navigation .bullet :is(a, button):hover,
+.gmbrr.dark.carousel .navigation .bullet :is(a, button):focus-visible {
 	box-shadow: 0 0 0 0.8rem #bebebeb3 inset;
 }
-.gmbrr.carousel .navigation .current.bullet a,
-.gmbrr.carousel .navigation .current.bullet a:hover {
+.gmbrr.carousel .navigation .current.bullet :is(a, button),
+.gmbrr.carousel .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #6e6e6e66 inset;
 	background-color: #6e6e6efc;
 	cursor: default;
@@ -742,25 +742,25 @@
 	box-shadow: 0 0 0 0.8rem #bebebe66 inset;
 	background-color: #bebebefc;
 }
-.gmbrr.carousel.bullet-square .navigation .bullet a,
-.gmbrr.carousel.bullet-square-rounded .navigation .bullet a {
+.gmbrr.carousel.bullet-square .navigation .bullet :is(a, button),
+.gmbrr.carousel.bullet-square-rounded .navigation .bullet :is(a, button) {
 	inline-size: 1.5rem;
 	block-size: 1.5rem;
 }
-.gmbrr.carousel.bullet-square-rounded .navigation .bullet a {
+.gmbrr.carousel.bullet-square-rounded .navigation .bullet :is(a, button) {
 	border-radius: 25%;
 }
-.gmbrr.carousel.bullet-diamond .navigation .bullet a,
-.gmbrr.carousel.bullet-square .navigation .bullet a {
+.gmbrr.carousel.bullet-diamond .navigation .bullet :is(a, button),
+.gmbrr.carousel.bullet-square .navigation .bullet :is(a, button) {
 	border-radius: 0;
 }
-.gmbrr.carousel.bullet-diamond .navigation .bullet a {
+.gmbrr.carousel.bullet-diamond .navigation .bullet :is(a, button) {
 	inline-size: 1.4rem;
 	block-size: 1.4rem;
 	transform: scaleX(0.95) rotate(45deg);
 	vertical-align: unset;
 }
-.gmbrr.carousel.bullet-symbol .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol .navigation .bullet :is(a, button) {
 	font-size: 2.5rem;
 	border: 0 none;
 	border-radius: 0;
@@ -773,21 +773,21 @@
 	max-inline-size: none;
 	max-block-size: none;
 }
-.gmbrr.dark.carousel.bullet-symbol .navigation .bullet a {
+.gmbrr.dark.carousel.bullet-symbol .navigation .bullet :is(a, button) {
 	color: #BEBEBE99;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol .navigation .bullet a:hover,
-.gmbrr.carousel.bullet-symbol .navigation .bullet a:focus-visible {
+.gmbrr.carousel.bullet-symbol .navigation .bullet :is(a, button):hover,
+.gmbrr.carousel.bullet-symbol .navigation .bullet :is(a, button):focus-visible {
 	color: #6E6E6ECC;
 }
-.gmbrr.dark.carousel.bullet-symbol .navigation .bullet a:hover,
-.gmbrr.dark.carousel.bullet-symbol .navigation .bullet a:focus-visible {
+.gmbrr.dark.carousel.bullet-symbol .navigation .bullet :is(a, button):hover,
+.gmbrr.dark.carousel.bullet-symbol .navigation .bullet :is(a, button):focus-visible {
 	color: #C8C8C8E6;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol .navigation .current.bullet a,
-.gmbrr.carousel.bullet-symbol .navigation .current.bullet a:hover {
+.gmbrr.carousel.bullet-symbol .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.bullet-symbol .navigation .current.bullet :is(a, button):hover {
 	color: #3C3C3CF2;
 	background-color: inherit;
 }
@@ -1186,6 +1186,19 @@
 .gmbrr .listing .text .review-more-placeholder {
 	visibility: hidden;
 }
+.gmbrr button.review-more-link {
+	display: inline;
+	font: inherit;
+	color: inherit;
+	text-align: inherit;
+	text-decoration: underline;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+	appearance: none;
+	cursor: pointer;
+}
 .gmbrr .listing .review-meta + .text,
 .gmbrr .listing .text + .review-meta {
 	margin-block: 0.1rem;
@@ -1369,7 +1382,7 @@
 .gmbrr.dark.bubble.fill.ocean .listing .text,
 .gmbrr.dark.bubble.fill.pumpkin .listing .text,
 .gmbrr.dark.bubble.fill.slate .listing .text,
-.gmbrr.dark.carousel.bullet-symbol.contrast .navigation .bullet a:hover,
+.gmbrr.dark.carousel.bullet-symbol.contrast .navigation .bullet :is(a, button):hover,
 .gmbrr.dark.carousel.bullet-symbol.contrast .navigation .bullet.current a,
 .gmbrr.dark.carousel.bullet-symbol.contrast .navigation .bullet.current a:hover,
 .gmbrr.dark.contrast .rating,
@@ -1450,34 +1463,34 @@
 .gmbrr.dark.bubble.cranberry .listing .text {
 	box-shadow: 0 0 0 2px #9f000f inset;
 }
-.gmbrr.carousel.cranberry .navigation .bullet a {
+.gmbrr.carousel.cranberry .navigation .bullet :is(a, button) {
 	border-color: #9f000f;
 }
-.gmbrr.dark.carousel.cranberry .navigation .bullet a {
+.gmbrr.dark.carousel.cranberry .navigation .bullet :is(a, button) {
 	border-color: #C52837E6;
 }
-.gmbrr.carousel.bullet-solid.cranberry .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.cranberry .navigation .bullet :is(a, button) {
 	border-color: #9F000F73;
 	box-shadow: 0 0 0 0.8rem #9F000F73 inset;
 }
-.gmbrr.carousel.cranberry .navigation .bullet a:hover {
+.gmbrr.carousel.cranberry .navigation .bullet :is(a, button):hover {
 	border-color: #9F000FE6;
 	box-shadow: 0 0 0 0.8rem #9F000FB2 inset;
 }
-.gmbrr.carousel.cranberry .navigation .current.bullet a,
-.gmbrr.carousel.cranberry .navigation .current.bullet a:hover {
+.gmbrr.carousel.cranberry .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.cranberry .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #9f000f inset;
 	background-color: #9f000f;
 }
-.gmbrr.carousel.bullet-solid.cranberry .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.cranberry .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #9F000FB2 inset;
 }
-.gmbrr.carousel.bullet-symbol.cranberry .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.cranberry .navigation .bullet :is(a, button) {
 	color: #9F000F6B;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.cranberry .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.cranberry .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.cranberry .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.cranberry .navigation .bullet.current a:hover {
 	color: #9f000f;
@@ -1550,34 +1563,34 @@
 .gmbrr.dark.bubble.coral .listing .text {
 	box-shadow: 0 0 0 2px #e77471 inset;
 }
-.gmbrr.carousel.coral .navigation .bullet a {
+.gmbrr.carousel.coral .navigation .bullet :is(a, button) {
 	border-color: #e77471;
 }
-.gmbrr.dark.carousel.coral .navigation .bullet a {
+.gmbrr.dark.carousel.coral .navigation .bullet :is(a, button) {
 	border-color: #E77471E6;
 }
-.gmbrr.carousel.bullet-solid.coral .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.coral .navigation .bullet :is(a, button) {
 	border-color: #E7747173;
 	box-shadow: 0 0 0 0.8rem #E7747173 inset;
 }
-.gmbrr.carousel.coral .navigation .bullet a:hover {
+.gmbrr.carousel.coral .navigation .bullet :is(a, button):hover {
 	border-color: #E77471E6;
 	box-shadow: 0 0 0 0.8rem #E77471B2 inset;
 }
-.gmbrr.carousel.coral .navigation .current.bullet a,
-.gmbrr.carousel.coral .navigation .current.bullet a:hover {
+.gmbrr.carousel.coral .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.coral .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #e77471 inset;
 	background-color: #e77471;
 }
-.gmbrr.carousel.bullet-solid.coral .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.coral .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #E77471B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.coral .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.coral .navigation .bullet :is(a, button) {
 	color: #E7747173;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.coral .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.coral .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.coral .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.coral .navigation .bullet.current a:hover {
 	color: #e77471;
@@ -1650,34 +1663,34 @@
 .gmbrr.dark.bubble.pumpkin .listing .text {
 	box-shadow: 0 0 0 2px #f87217 inset;
 }
-.gmbrr.carousel.pumpkin .navigation .bullet a {
+.gmbrr.carousel.pumpkin .navigation .bullet :is(a, button) {
 	border-color: #f87217;
 }
-.gmbrr.dark.carousel.pumpkin .navigation .bullet a {
+.gmbrr.dark.carousel.pumpkin .navigation .bullet :is(a, button) {
 	border-color: #F87217E6;
 }
-.gmbrr.carousel.bullet-solid.pumpkin .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.pumpkin .navigation .bullet :is(a, button) {
 	border-color: #F8721773;
 	box-shadow: 0 0 0 0.8rem #F8721773 inset;
 }
-.gmbrr.carousel.pumpkin .navigation .bullet a:hover {
+.gmbrr.carousel.pumpkin .navigation .bullet :is(a, button):hover {
 	border-color: #F87217E6;
 	box-shadow: 0 0 0 0.8rem #F87217B2 inset;
 }
-.gmbrr.carousel.pumpkin .navigation .current.bullet a,
-.gmbrr.carousel.pumpkin .navigation .current.bullet a:hover {
+.gmbrr.carousel.pumpkin .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.pumpkin .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #f87217 inset;
 	background-color: #f87217;
 }
-.gmbrr.carousel.bullet-solid.pumpkin .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.pumpkin .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #F87217B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.pumpkin .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.pumpkin .navigation .bullet :is(a, button) {
 	color: #F8721773;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.pumpkin .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.pumpkin .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.pumpkin .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.pumpkin .navigation .bullet.current a:hover {
 	color: #f87217;
@@ -1751,34 +1764,34 @@
 .gmbrr.bubble.mustard .listing .text {
 	box-shadow: 0 0 0 2px #e5c347 inset;
 }
-.gmbrr.carousel.mustard .navigation .bullet a {
+.gmbrr.carousel.mustard .navigation .bullet :is(a, button) {
 	border-color: #DBB734;
 }
-.gmbrr.dark.carousel.mustard .navigation .bullet a {
+.gmbrr.dark.carousel.mustard .navigation .bullet :is(a, button) {
 	border-color: #E5C347E6;
 }
-.gmbrr.carousel.bullet-solid.mustard .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.mustard .navigation .bullet :is(a, button) {
 	border-color: #E5C34773;
 	box-shadow: 0 0 0 0.8rem #E5C34773 inset;
 }
-.gmbrr.carousel.mustard .navigation .bullet a:hover {
+.gmbrr.carousel.mustard .navigation .bullet :is(a, button):hover {
 	border-color: #E5C347E6;
 	box-shadow: 0 0 0 0.8rem #E5C347B2 inset;
 }
-.gmbrr.carousel.mustard .navigation .current.bullet a,
-.gmbrr.carousel.mustard .navigation .current.bullet a:hover {
+.gmbrr.carousel.mustard .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.mustard .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #e5c347 inset;
 	background-color: #e5c347;
 }
-.gmbrr.carousel.bullet-solid.mustard .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.mustard .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #E5C347B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.mustard .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.mustard .navigation .bullet :is(a, button) {
 	color: #E5C34766;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.mustard .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.mustard .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.mustard .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.mustard .navigation .bullet.current a:hover {
 	color: #e5c347;
@@ -1867,34 +1880,34 @@
 .gmbrr.bubble.forest .listing .text {
 	box-shadow: 0 0 0 2px #347235 inset;
 }
-.gmbrr.carousel.forest .navigation .bullet a {
+.gmbrr.carousel.forest .navigation .bullet :is(a, button) {
 	border-color: #347235;
 }
-.gmbrr.dark.carousel.forest .navigation .bullet a {
+.gmbrr.dark.carousel.forest .navigation .bullet :is(a, button) {
 	border-color: #8DA28EE6;
 }
-.gmbrr.carousel.bullet-solid.forest .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.forest .navigation .bullet :is(a, button) {
 	border-color: #8DA28E73;
 	box-shadow: 0 0 0 0.8rem #8DA28E73 inset;
 }
-.gmbrr.carousel.forest .navigation .bullet a:hover {
+.gmbrr.carousel.forest .navigation .bullet :is(a, button):hover {
 	border-color: #8DA28EE6;
 	box-shadow: 0 0 0 0.8rem #8DA28EB2 inset;
 }
-.gmbrr.carousel.forest .navigation .current.bullet a,
-.gmbrr.carousel.forest .navigation .current.bullet a:hover {
+.gmbrr.carousel.forest .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.forest .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #347235 inset;
 	background-color: #347235;
 }
-.gmbrr.carousel.bullet-solid.forest .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.forest .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #8DA28EB2 inset;
 }
-.gmbrr.carousel.bullet-symbol.forest .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.forest .navigation .bullet :is(a, button) {
 	color: #8DA28E59;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.forest .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.forest .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.forest .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.forest .navigation .bullet.current a:hover {
 	color: #347235;
@@ -1983,34 +1996,34 @@
 .gmbrr.bubble.turquoise .listing .text {
 	box-shadow: 0 0 0 2px #14b1cb inset;
 }
-.gmbrr.carousel.turquoise .navigation .bullet a {
+.gmbrr.carousel.turquoise .navigation .bullet :is(a, button) {
 	border-color: #14b1cb;
 }
-.gmbrr.dark.carousel.turquoise .navigation .bullet a {
+.gmbrr.dark.carousel.turquoise .navigation .bullet :is(a, button) {
 	border-color: #14B1CBE6;
 }
-.gmbrr.carousel.bullet-solid.turquoise .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.turquoise .navigation .bullet :is(a, button) {
 	border-color: #14B1CB73;
 	box-shadow: 0 0 0 0.8rem #14B1CB73 inset;
 }
-.gmbrr.carousel.turquoise .navigation .bullet a:hover {
+.gmbrr.carousel.turquoise .navigation .bullet :is(a, button):hover {
 	border-color: #14B1CBE6;
 	box-shadow: 0 0 0 0.8rem #14B1CBB2 inset;
 }
-.gmbrr.carousel.turquoise .navigation .current.bullet a,
-.gmbrr.carousel.turquoise .navigation .current.bullet a:hover {
+.gmbrr.carousel.turquoise .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.turquoise .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #14b1cb inset;
 	background-color: #14b1cb;
 }
-.gmbrr.carousel.bullet-solid.turquoise .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.turquoise .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #14B1CBB2 inset;
 }
-.gmbrr.carousel.bullet-symbol.turquoise .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.turquoise .navigation .bullet :is(a, button) {
 	color: #14B1CB73;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.turquoise .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.turquoise .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.turquoise .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.turquoise .navigation .bullet.current a:hover {
 	color: #14b1cb;
@@ -2099,34 +2112,34 @@
 .gmbrr.bubble.ocean .listing .text {
 	box-shadow: 0 0 0 2px #2b65ec inset;
 }
-.gmbrr.carousel.ocean .navigation .bullet a {
+.gmbrr.carousel.ocean .navigation .bullet :is(a, button) {
 	border-color: #2b65ec;
 }
-.gmbrr.dark.carousel.ocean .navigation .bullet a {
+.gmbrr.dark.carousel.ocean .navigation .bullet :is(a, button) {
 	border-color: #2B65ECE6;
 }
-.gmbrr.carousel.bullet-solid.ocean .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.ocean .navigation .bullet :is(a, button) {
 	border-color: #2B65EC73;
 	box-shadow: 0 0 0 0.8rem #2B65EC73 inset;
 }
-.gmbrr.carousel.ocean .navigation .bullet a:hover {
+.gmbrr.carousel.ocean .navigation .bullet :is(a, button):hover {
 	border-color: #2B65ECE6;
 	box-shadow: 0 0 0 0.8rem #2B65ECB2 inset;
 }
-.gmbrr.carousel.ocean .navigation .current.bullet a,
-.gmbrr.carousel.ocean .navigation .current.bullet a:hover {
+.gmbrr.carousel.ocean .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.ocean .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #2b65ec inset;
 	background-color: #2b65ec;
 }
-.gmbrr.carousel.bullet-solid.ocean .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.ocean .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #2B65ECB2 inset;
 }
-.gmbrr.carousel.bullet-symbol.ocean .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.ocean .navigation .bullet :is(a, button) {
 	color: #2B65EC66;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.ocean .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.ocean .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.ocean .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.ocean .navigation .bullet.current a:hover {
 	color: #2b65ec;
@@ -2215,34 +2228,34 @@
 .gmbrr.bubble.amethyst .listing .text {
 	box-shadow: 0 0 0 2px #6c2dc7 inset;
 }
-.gmbrr.carousel.amethyst .navigation .bullet a {
+.gmbrr.carousel.amethyst .navigation .bullet :is(a, button) {
 	border-color: #6c2dc7;
 }
-.gmbrr.dark.carousel.amethyst .navigation .bullet a {
+.gmbrr.dark.carousel.amethyst .navigation .bullet :is(a, button) {
 	border-color: #6C2DC7E6;
 }
-.gmbrr.carousel.bullet-solid.amethyst .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.amethyst .navigation .bullet :is(a, button) {
 	border-color: #6C2DC773;
 	box-shadow: 0 0 0 0.8rem #6C2DC773 inset;
 }
-.gmbrr.carousel.amethyst .navigation .bullet a:hover {
+.gmbrr.carousel.amethyst .navigation .bullet :is(a, button):hover {
 	border-color: #6C2DC7E6;
 	box-shadow: 0 0 0 0.8rem #6C2DC7B2 inset;
 }
-.gmbrr.carousel.amethyst .navigation .current.bullet a,
-.gmbrr.carousel.amethyst .navigation .current.bullet a:hover {
+.gmbrr.carousel.amethyst .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.amethyst .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #6c2dc7 inset;
 	background-color: #6c2dc7;
 }
-.gmbrr.carousel.bullet-solid.amethyst .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.amethyst .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #6C2DC7B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.amethyst .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.amethyst .navigation .bullet :is(a, button) {
 	color: #6C2DC766;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.amethyst .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.amethyst .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.amethyst .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.amethyst .navigation .bullet.current a:hover {
 	color: #6c2dc7;
@@ -2328,34 +2341,34 @@
 .gmbrr.dark.bubble.magenta .listing .text {
 	box-shadow: 0 0 0 2px #d5008b inset;
 }
-.gmbrr.carousel.magenta .navigation .bullet a {
+.gmbrr.carousel.magenta .navigation .bullet :is(a, button) {
 	border-color: #d5008b;
 }
-.gmbrr.dark.carousel.magenta .navigation .bullet a {
+.gmbrr.dark.carousel.magenta .navigation .bullet :is(a, button) {
 	border-color: #D5008BE6;
 }
-.gmbrr.carousel.bullet-solid.magenta .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.magenta .navigation .bullet :is(a, button) {
 	border-color: #D5008B73;
 	box-shadow: 0 0 0 0.8rem #D5008B73 inset;
 }
-.gmbrr.carousel.magenta .navigation .bullet a:hover {
+.gmbrr.carousel.magenta .navigation .bullet :is(a, button):hover {
 	border-color: #D5008BE6;
 	box-shadow: 0 0 0 0.8rem #D5008BB2 inset;
 }
-.gmbrr.carousel.magenta .navigation .current.bullet a,
-.gmbrr.carousel.magenta .navigation .current.bullet a:hover {
+.gmbrr.carousel.magenta .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.magenta .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #d5008b inset;
 	background-color: #d5008b;
 }
-.gmbrr.carousel.bullet-solid.magenta .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.magenta .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #D5008BB2 inset;
 }
-.gmbrr.carousel.bullet-symbol.magenta .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.magenta .navigation .bullet :is(a, button) {
 	color: #D5008B66;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.magenta .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.magenta .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.magenta .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.magenta .navigation .bullet.current a:hover {
 	color: #d5008b;
@@ -2431,34 +2444,34 @@
 .gmbrr.bubble.slate .listing .text {
 	box-shadow: 0 0 0 2px #657383 inset;
 }
-.gmbrr.carousel.slate .navigation .bullet a {
+.gmbrr.carousel.slate .navigation .bullet :is(a, button) {
 	border-color: #657383;
 }
-.gmbrr.dark.carousel.slate .navigation .bullet a {
+.gmbrr.dark.carousel.slate .navigation .bullet :is(a, button) {
 	border-color: #657383E6;
 }
-.gmbrr.carousel.bullet-solid.slate .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.slate .navigation .bullet :is(a, button) {
 	border-color: #65738373;
 	box-shadow: 0 0 0 0.8rem #65738373 inset;
 }
-.gmbrr.carousel.slate .navigation .bullet a:hover {
+.gmbrr.carousel.slate .navigation .bullet :is(a, button):hover {
 	border-color: #657383E6;
 	box-shadow: 0 0 0 0.8rem #657383B2 inset;
 }
-.gmbrr.carousel.slate .navigation .current.bullet a,
-.gmbrr.carousel.slate .navigation .current.bullet a:hover {
+.gmbrr.carousel.slate .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.slate .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #657383 inset;
 	background-color: #657383;
 }
-.gmbrr.carousel.bullet-solid.slate .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.slate .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #657383B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.slate .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.slate .navigation .bullet :is(a, button) {
 	color: #65738366;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.slate .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.slate .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.slate .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.slate .navigation .bullet.current a:hover {
 	color: #657383;
@@ -2547,34 +2560,34 @@
 .gmbrr.bubble.carbon .listing .text {
 	box-shadow: 0 0 0 2px #625d5d inset;
 }
-.gmbrr.carousel.carbon .navigation .bullet a {
+.gmbrr.carousel.carbon .navigation .bullet :is(a, button) {
 	border-color: #625d5d;
 }
-.gmbrr.dark.carousel.carbon .navigation .bullet a {
+.gmbrr.dark.carousel.carbon .navigation .bullet :is(a, button) {
 	border-color: #625D5DE6;
 }
-.gmbrr.carousel.bullet-solid.carbon .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.carbon .navigation .bullet :is(a, button) {
 	border-color: #625D5D73;
 	box-shadow: 0 0 0 0.8rem #625D5D73 inset;
 }
-.gmbrr.carousel.carbon .navigation .bullet a:hover {
+.gmbrr.carousel.carbon .navigation .bullet :is(a, button):hover {
 	border-color: #625D5DE6;
 	box-shadow: 0 0 0 0.8rem #625D5DB2 inset;
 }
-.gmbrr.carousel.carbon .navigation .current.bullet a,
-.gmbrr.carousel.carbon .navigation .current.bullet a:hover {
+.gmbrr.carousel.carbon .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.carbon .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #625d5d inset;
 	background-color: #625d5d;
 }
-.gmbrr.carousel.bullet-solid.carbon .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.carbon .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #625D5DB2 inset;
 }
-.gmbrr.carousel.bullet-symbol.carbon .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.carbon .navigation .bullet :is(a, button) {
 	color: #625D5D66;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.carbon .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.carbon .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.carbon .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.carbon .navigation .bullet.current a:hover {
 	color: #625d5d;
@@ -2663,34 +2676,34 @@
 .gmbrr.bubble.copper .listing .text {
 	box-shadow: 0 0 0 2px #b87333 inset;
 }
-.gmbrr.carousel.copper .navigation .bullet a {
+.gmbrr.carousel.copper .navigation .bullet :is(a, button) {
 	border-color: #b87333;
 }
-.gmbrr.dark.carousel.copper .navigation .bullet a {
+.gmbrr.dark.carousel.copper .navigation .bullet :is(a, button) {
 	border-color: #B87333E6;
 }
-.gmbrr.carousel.bullet-solid.copper .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.copper .navigation .bullet :is(a, button) {
 	border-color: #B8733373;
 	box-shadow: 0 0 0 0.8rem #B8733373 inset;
 }
-.gmbrr.carousel.copper .navigation .bullet a:hover {
+.gmbrr.carousel.copper .navigation .bullet :is(a, button):hover {
 	border-color: #B87333E6;
 	box-shadow: 0 0 0 0.8rem #B87333B2 inset;
 }
-.gmbrr.carousel.copper .navigation .current.bullet a,
-.gmbrr.carousel.copper .navigation .current.bullet a:hover {
+.gmbrr.carousel.copper .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.copper .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #b87333 inset;
 	background-color: #b87333;
 }
-.gmbrr.carousel.bullet-solid.copper .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.copper .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #B87333B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.copper .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.copper .navigation .bullet :is(a, button) {
 	color: #B8733366;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.copper .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.copper .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.copper .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.copper .navigation .bullet.current a:hover {
 	color: #b87333;
@@ -2779,34 +2792,34 @@
 .gmbrr.bubble.coffee .listing .text {
 	box-shadow: 0 0 0 2px #6f4e37 inset;
 }
-.gmbrr.carousel.coffee .navigation .bullet a {
+.gmbrr.carousel.coffee .navigation .bullet :is(a, button) {
 	border-color: #6f4e37;
 }
-.gmbrr.dark.carousel.coffee .navigation .bullet a {
+.gmbrr.dark.carousel.coffee .navigation .bullet :is(a, button) {
 	border-color: #6F4E37E6;
 }
-.gmbrr.carousel.bullet-solid.coffee .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.coffee .navigation .bullet :is(a, button) {
 	border-color: #6F4E3773;
 	box-shadow: 0 0 0 0.8rem #6F4E3773 inset;
 }
-.gmbrr.carousel.coffee .navigation .bullet a:hover {
+.gmbrr.carousel.coffee .navigation .bullet :is(a, button):hover {
 	border-color: #6F4E37E6;
 	box-shadow: 0 0 0 0.8rem #6F4E37B2 inset;
 }
-.gmbrr.carousel.coffee .navigation .current.bullet a,
-.gmbrr.carousel.coffee .navigation .current.bullet a:hover {
+.gmbrr.carousel.coffee .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.coffee .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #6f4e37 inset;
 	background-color: #6f4e37;
 }
-.gmbrr.carousel.bullet-solid.coffee .navigation .bullet a:hover {
+.gmbrr.carousel.bullet-solid.coffee .navigation .bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #6F4E37B2 inset;
 }
-.gmbrr.carousel.bullet-symbol.coffee .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.coffee .navigation .bullet :is(a, button) {
 	color: #6F4E3766;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.coffee .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.coffee .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.coffee .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.coffee .navigation .bullet.current a:hover {
 	color: #6f4e37;
@@ -2852,28 +2865,28 @@
 .gmbrr.dark.fill.contrast .listing .text {
 	background: #fff;
 }
-.gmbrr.carousel.bullet-solid.contrast .navigation .bullet a {
+.gmbrr.carousel.bullet-solid.contrast .navigation .bullet :is(a, button) {
 	border-color: #82828273;
 	box-shadow: 0 0 0 0.8rem #82828273 inset;
 }
-.gmbrr.carousel.contrast .navigation .bullet a:hover,
-.gmbrr.carousel.contrast .navigation .current.bullet a,
-.gmbrr.carousel.contrast .navigation .current.bullet a:hover {
+.gmbrr.carousel.contrast .navigation .bullet :is(a, button):hover,
+.gmbrr.carousel.contrast .navigation .current.bullet :is(a, button),
+.gmbrr.carousel.contrast .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #000 inset;
 	background-color: #000;
 }
-.gmbrr.dark.carousel.contrast .navigation .bullet a:hover,
-.gmbrr.dark.carousel.contrast .navigation .current.bullet a,
-.gmbrr.dark.carousel.contrast .navigation .current.bullet a:hover {
+.gmbrr.dark.carousel.contrast .navigation .bullet :is(a, button):hover,
+.gmbrr.dark.carousel.contrast .navigation .current.bullet :is(a, button),
+.gmbrr.dark.carousel.contrast .navigation .current.bullet :is(a, button):hover {
 	box-shadow: 0 0 0 0.8rem #FFF inset;
 	background-color: #FFF;
 }
-.gmbrr.carousel.bullet-symbol.contrast .navigation .bullet a {
+.gmbrr.carousel.bullet-symbol.contrast .navigation .bullet :is(a, button) {
 	color: #87878785;
 	background-color: inherit;
 	box-shadow: none;
 }
-.gmbrr.carousel.bullet-symbol.contrast .navigation .bullet a:hover,
+.gmbrr.carousel.bullet-symbol.contrast .navigation .bullet :is(a, button):hover,
 .gmbrr.carousel.bullet-symbol.contrast .navigation .bullet.current a,
 .gmbrr.carousel.bullet-symbol.contrast .navigation .bullet.current a:hover {
 	background-color: inherit;
@@ -3141,10 +3154,10 @@
 	.gmbrr.carousel.stacked-z .text {
 		transition: 0.5s opacity linear;
 	}
-	.gmbrr.carousel .navigation .bullet a {
+	.gmbrr.carousel .navigation .bullet :is(a, button) {
 		transition: 0.3s background-color linear, 0.3s border-color linear, 0.3s box-shadow linear;
 	}
-	.gmbrr.carousel.bullet-symbol .navigation .bullet a {
+	.gmbrr.carousel.bullet-symbol .navigation .bullet :is(a, button) {
 		transition: 0.2s color linear;
 	}
 	.gmbrr .fixed-height {
@@ -3201,7 +3214,7 @@
 	.gmbrr a:focus-visible,
 	.gmbrr .button:focus-visible,
 	.gmbrr .fixed-height:focus-visible,
-	.gmbrr.carousel .navigation .bullet a:focus-visible {
+	.gmbrr.carousel .navigation .bullet :is(a, button):focus-visible {
 		outline: 2px solid Highlight;
 		outline-offset: 2px;
 	}

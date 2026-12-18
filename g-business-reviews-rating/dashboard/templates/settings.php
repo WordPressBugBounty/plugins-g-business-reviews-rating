@@ -5,6 +5,10 @@ if (!defined('ABSPATH'))
 	die();
 }
 
+/* NULL must not reach preg_match */
+
+$theme = strval($this->get_theme());
+
 ?>
 <div id="google-business-reviews-rating-settings" class="google-business-reviews-rating gmbrr settings wrap banner<?php echo (($color_scheme ?? 'system') == 'dark') ? ' gmbrr-dark' : ''; ?>" data-color-scheme="<?php echo esc_attr($color_scheme ?? 'system'); ?>">
 	<h1><span><?php esc_html_e('Reviews and Rating - Google Reviews', 'g-business-reviews-rating'); ?></span><?php echo ($this->demo) ? ' <span class="demo"><span class="dashicons dashicons-warning"></span> ' . esc_html__('Demo Mode', 'g-business-reviews-rating') . '</span>' : ''; ?></h1>
@@ -131,7 +135,7 @@ Finally for regular requests, please <a href="%5$s" class="components-external-l
 <?php endif; ?>
 
 <?php if ($this->administrator) : ?>
-    <section id="general"<?php $general_classes = trim((($this->section != NULL) ? 'hide ' : '') . ((preg_match('/\bdark\b/i', $this->get_theme())) ? 'dark ' : '') . ((preg_match('/\bfonts\b/i', $this->get_theme())) ? 'fonts' : '')); echo ($general_classes != '') ? ' class="' . esc_attr($general_classes) . '"' : ''; echo ($this->data_hunter('boolean')) ? ' data-hunter="' . esc_attr($this->data_hunter('json')) . '"' : ''; ?>>
+    <section id="general"<?php $general_classes = trim((($this->section != NULL) ? 'hide ' : '') . ((preg_match('/\bdark\b/i', $theme)) ? 'dark ' : '') . ((preg_match('/\bfonts\b/i', $theme)) ? 'fonts' : '')); echo ($general_classes != '') ? ' class="' . esc_attr($general_classes) . '"' : ''; echo ($this->data_hunter('boolean')) ? ' data-hunter="' . esc_attr($this->data_hunter('json')) . '"' : ''; ?>>
         <form method="post" action="options.php" id="google-business-reviews-rating-general" data-nonce="<?php echo esc_attr(wp_create_nonce('gmbrr_nonce')); ?>">
 <?php
 	settings_fields('google_business_reviews_rating_settings');
@@ -155,9 +159,9 @@ if ($this->valid()): ?>
                     <th scope="row"><label for="reviews-theme"><?php esc_html_e('Theme', 'g-business-reviews-rating'); ?></label></th>
                     <td>
                         <select id="reviews-theme" name="google_business_reviews_rating_theme"<?php echo ((!preg_match('/^(?:[12]|(?:compress|minif[iy])(?:ed)?)$/i', get_option('google_business_reviews_rating_stylesheet', 1))) ? ' disabled="disabled"' : ''); ?>>
-							<option value=""<?php echo ($this->get_theme() == NULL) ? ' selected' : ''; ?>><?php esc_html_e('Default', 'g-business-reviews-rating'); ?></option>
+							<option value=""<?php echo ($theme == NULL) ? ' selected' : ''; ?>><?php esc_html_e('Default', 'g-business-reviews-rating'); ?></option>
 <?php foreach ($this->reviews_themes as $k => $name) : ?>
-                            <option value="<?php echo esc_attr($k); ?>"<?php echo ($this->get_theme() == $k) ? ' selected' : ''; ?>><?php echo esc_attr($name); ?></option>
+                            <option value="<?php echo esc_attr($k); ?>"<?php echo ($theme == $k) ? ' selected' : ''; ?>><?php echo esc_attr($name); ?></option>
 <?php endforeach; ?>
                         </select>
                         <p id="theme-recommendation-narrow" class="description"><?php _e('Recommended for narrow spaces such as a sidebar.', 'g-business-reviews-rating'); ?></p>
@@ -261,7 +265,7 @@ if ($this->valid()): ?>
                 </tr>
             </table>
             <h2 id="reviews-rating-preview-heading" class="hide"><a href="reviews-rating-preview"><span class="dashicons dashicons-arrow-right"></span> <?php esc_html_e('Preview', 'g-business-reviews-rating'); ?></a></h2>
-            <div id="reviews-rating-preview" class="google-business-reviews-rating-preview hide<?php $theme_current = $this->get_theme(); $reviews_color_scheme = get_option('google_business_reviews_rating_color_scheme', ''); echo esc_attr((preg_match('/\bdark\b/i', $theme_current) ? '' : ' light') . (($theme_current != NULL) ? ' ' . $theme_current : '') . (($reviews_color_scheme != NULL) ? ' ' . $reviews_color_scheme : '')); ?>">
+            <div id="reviews-rating-preview" class="google-business-reviews-rating-preview hide<?php $reviews_color_scheme = get_option('google_business_reviews_rating_color_scheme', ''); echo esc_attr((preg_match('/\bdark\b/i', $theme) ? '' : ' light') . (($theme != NULL) ? ' ' . $theme : '') . (($reviews_color_scheme != NULL) ? ' ' . $reviews_color_scheme : '')); ?>">
             </div>
 
 <?php else: ?>
@@ -271,7 +275,7 @@ if ($this->valid()): ?>
             <input type="hidden" id="review-text-min" name="google_business_reviews_rating_review_text_min" value="<?php echo esc_attr(get_option('google_business_reviews_rating_review_text_min', '')); ?>">
             <input type="hidden" id="review-text-max" name="google_business_reviews_rating_review_text_max" value="<?php echo esc_attr(get_option('google_business_reviews_rating_review_text_max', '')); ?>">
             <input type="hidden" id="review-text-excerpt-length" name="google_business_reviews_rating_review_text_excerpt_length" value="<?php echo esc_attr(get_option('google_business_reviews_rating_review_text_excerpt_length', '')); ?>">
-            <input type="hidden" id="reviews-theme" name="google_business_reviews_rating_theme" value="<?php echo esc_attr($this->get_theme()); ?>">
+            <input type="hidden" id="reviews-theme" name="google_business_reviews_rating_theme" value="<?php echo esc_attr($theme); ?>">
             <input type="hidden" id="retrieval-sort" name="google_business_reviews_rating_retrieval_sort" value="<?php echo esc_attr(get_option('google_business_reviews_rating_retrieval_sort', '')); ?>">
             <input type="hidden" id="icon" name="google_business_reviews_rating_icon" value="<?php echo esc_attr(get_option('google_business_reviews_rating_icon', '')); ?>">
             <input type="hidden" id="structured-data" name="google_business_reviews_rating_structured_data" value="<?php echo esc_attr(get_option('google_business_reviews_rating_structured_data', '')); ?>">
@@ -747,8 +751,9 @@ Finally for regular requests, please <a href="%5$s" class="components-external-l
                 </tr>
                 <tr id="parameter-place-id">
                     <td class="parameter">place_id</td>
-                    <td class="description"><?php _e('If you have more than one Place in the retrieved reviews, you can filter by the Place ID. Only the active Place will receive new reviews and data.', 'g-business-reviews-rating'); ?></td>
-                    <td class="accepted"><em><?php esc_html_e('String', 'g-business-reviews-rating'); ?></em></td>
+                    <td class="description"><?php /* translators: 1: example Place reference shown beside each Place, 2: parameter value for every Place */
+						echo sprintf(__('Filter reviews by Place, using one or more Place IDs, the <em>%1$s</em> references shown beside each Place, or <em>%2$s</em> for all of them; comma separated list accepted. Only the active Place receives new reviews and data.', 'g-business-reviews-rating'), 'p1', 'all'); ?></td>
+                    <td class="accepted"><em><?php esc_html_e('String', 'g-business-reviews-rating'); ?></em>, p1, p2, all, any</td>
                     <td class="default"><span class="code">NULL</span></td>
                     <td class="boolean"><span class="dashicons dashicons-yes"></span></td>
                     <td class="boolean"><span class="dashicons dashicons-no"></span></td>
@@ -981,9 +986,9 @@ Finally for regular requests, please <a href="%5$s" class="components-external-l
                 </tr>
                 <tr id="parameter-link-disable">
                     <td class="parameter">link_disable</td>
-                    <td class="description"><?php /* translators: 1: parameter value for switching author name in review listings, 2: parameter value for setting author details to appear inline in the review listings */
-						echo sprintf(__('Disable some or all external links: <em>%1$s</em>, <em>%2$s</em> or <em>%3$s</em>; comma separated list accepted.', 'g-business-reviews-rating'), 'reviews', 'write review', 'author'); ?></td>
-                    <td class="accepted">reviews, &quot;write review&quot;, author, yes, no, true, false, <span class="code">1</span>, <span class="code">0</span>, show, hide, on, off</td>
+                    <td class="description"><?php /* translators: 1: parameter value for review links, 2: parameter value for write review links, 3: parameter value for author links, 4: parameter value for rendering internal controls as buttons */
+						echo sprintf(__('Disable some or all links: <em>%1$s</em>, <em>%2$s</em> or <em>%3$s</em>; <em>%4$s</em> uses buttons for the More link and navigation. Comma separated list accepted.', 'g-business-reviews-rating'), 'reviews', 'write review', 'author', 'controls'); ?></td>
+                    <td class="accepted">reviews, &quot;write review&quot;, author, controls, yes, no, true, false, <span class="code">1</span>, <span class="code">0</span>, show, hide, on, off</td>
                     <td class="default"><span class="code">FALSE</span></td>
                     <td class="boolean"><span class="dashicons dashicons-yes"></span></td>
                     <td class="boolean"><span class="dashicons dashicons-no"></span></td>
@@ -1586,7 +1591,7 @@ Finally for regular requests, please <a href="%5$s" class="components-external-l
         </nav>
 		<h2><?php esc_html_e('Advanced', 'g-business-reviews-rating'); ?></h2>
 		<h3 id="advanced-import"><?php esc_html_e('Import', 'g-business-reviews-rating'); ?></h3>
-<?php if (!$this->demo && $this->place_id != NULL && $this->count_reviews_all >= 5): ?>
+<?php if (!$this->demo && $this->valid()): ?>
         <form method="post" action="options.php" id="google-business-reviews-rating-settings-html-import" data-nonce="<?php echo esc_attr(wp_create_nonce('gmbrr_nonce')); ?>">
             <div class="introduction html-import-hide">
 <?php /* translators: 1: URL of reviews on Google, 2: URL of diagram image, 3: URL of diagram image, 4: URL of diagram image */ 
@@ -1656,8 +1661,7 @@ Finally for regular requests, please <a href="%5$s" class="components-external-l
         <p><?php _e('This section is only available when the following criteria are met:', 'g-business-reviews-rating'); ?></p>
         <ul class="checklist">
         	<li><?php echo (!$this->demo) ? '<span class="dashicons dashicons-yes"></span>' : '<span class="dashicons dashicons-no"></span>'; ?> <?php _e('Demo mode is inactive;', 'g-business-reviews-rating'); ?></li>
-        	<li><?php echo ($this->valid()) ? '<span class="dashicons dashicons-yes"></span>' : '<span class="dashicons dashicons-no"></span>'; ?> <?php _e('API Key and Place ID are both set and valid;', 'g-business-reviews-rating'); ?></li>
-        	<li><?php echo ($this->demo) ? '<span class="dashicons dashicons-minus"></span>' : (($this->count_reviews_all >= 5) ? '<span class="dashicons dashicons-yes"></span>' : '<span class="dashicons dashicons-no"></span>'); ?> <?php _e('Five or more reviews retrieved from Google.', 'g-business-reviews-rating'); ?></li>
+        	<li><?php echo ($this->valid()) ? '<span class="dashicons dashicons-yes"></span>' : '<span class="dashicons dashicons-no"></span>'; ?> <?php _e('API Key and Place ID are both set and valid.', 'g-business-reviews-rating'); ?></li>
         </ul>
 <?php endif; ?>
         <form method="post" action="options.php" id="google-business-reviews-rating-settings-styles-scripts" class="html-import-hide" data-nonce="<?php echo esc_attr(wp_create_nonce('gmbrr_nonce')); ?>">
@@ -1742,7 +1746,7 @@ Finally for regular requests, please <a href="%5$s" class="components-external-l
 <?php if (is_array($this->places) && count($this->places) > 1): ?>
                 <label for="remove-other-places"><input type="checkbox" id="remove-other-places" name="google_business_reviews_rating_remove_other_places" value="1"> <?php esc_html_e('Remove places and reviews other than the current place.', 'g-business-reviews-rating'); ?></label>
 <?php endif; ?>
-<?php if ($this->count_reviews_all > 5): ?>
+<?php if ($this->count_reviews_all >= 1): ?>
                 <label for="reset-reviews"><input type="checkbox" id="reset-reviews" name="google_business_reviews_rating_reset_reviews" value="1"> <?php esc_html_e('Clear the review archive.', 'g-business-reviews-rating'); ?></label>
 <?php endif; ?>
                 <label for="reset-all" class="reset-all"><input type="checkbox" id="reset-all" name="google_business_reviews_rating_reset_all" value="1"> <?php esc_html_e('Yes, I confirm I wish to reset everything.', 'g-business-reviews-rating'); ?></label>
